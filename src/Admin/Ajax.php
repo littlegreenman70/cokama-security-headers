@@ -32,7 +32,8 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'wp_ajax_iwiesh_run_check', array( $this, 'run_check' ) );
+		// Core already registers wp_ajax_{prefix}_run_check (nonce {prefix}_checks).
+		add_action( 'wp_ajax_iwiesh_do_check', array( $this, 'run_check' ) );
 	}
 
 	/**

@@ -113,7 +113,7 @@
 				url: cfg.ajaxUrl,
 				method: 'POST',
 				timeout: 30000,
-				data: { action: 'iwiesh_run_check', nonce: cfg.nonce }
+				data: { action: 'iwiesh_do_check', nonce: cfg.nonce }
 			})
 				.done(function (res) {
 					if (!res || !res.success) {
