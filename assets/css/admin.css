@@ -1,0 +1,15 @@
+.iwiesh-preview {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 1rem;
+	max-width: 48rem;
+	overflow: auto;
+}
+#iwiesh-report {
+	width: 100%;
+	max-width: 48rem;
+	font-family: monospace;
+}
+#iwiesh-error {
+	margin: 1rem 0;
+}

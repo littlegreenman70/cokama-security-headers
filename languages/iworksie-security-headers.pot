@@ -1,0 +1,394 @@
+# Copyright (C) 2026 iWorks.ie
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: iWorks.ie Security Headers & SSL 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-security-headers\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-29T19:55:17+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: iworksie-security-headers\n"
+
+#. Plugin Name of the plugin
+#: iworksie-security-headers.php
+msgid "iWorks.ie Security Headers & SSL"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: iworksie-security-headers.php
+msgid "https://iworks.ie/wp-tools/security-headers/"
+msgstr ""
+
+#. Description of the plugin
+#: iworksie-security-headers.php
+#: src/Plugin.php:69
+msgid "Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: iworksie-security-headers.php
+msgid "iWorks.ie"
+msgstr ""
+
+#. Author URI of the plugin
+#: iworksie-security-headers.php
+msgid "https://iworks.ie/"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: iworksie-security-headers.php:47
+#, php-format
+msgid "iWorks.ie Security Headers & SSL requires PHP %1$s or higher. This site is running PHP %2$s."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: iworksie-security-headers.php:60
+#, php-format
+msgid "iWorks.ie Security Headers & SSL requires WordPress %1$s or higher. This site is running WordPress %2$s."
+msgstr ""
+
+#: iworksie-security-headers.php:71
+msgid "iWorks.ie Security Headers & SSL is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
+msgstr ""
+
+#: iworksie-security-headers.php:101
+msgid "iWorks.ie Security Headers & SSL could not load its shared tools library."
+msgstr ""
+
+#: src/Admin/Ajax.php:59
+msgid "You cannot run this tool."
+msgstr ""
+
+#: src/Admin/Screens.php:46
+#: src/Admin/Screens.php:131
+#: src/Admin/Screens.php:150
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Admin/Screens.php:54
+msgid "Check"
+msgstr ""
+
+#: src/Admin/Screens.php:55
+msgid "Set headers"
+msgstr ""
+
+#: src/Admin/Screens.php:73
+msgid "This fetches your home page, login page and admin headers. If the request to this site fails, you will see Couldn't test with the reason. That is not a pass."
+msgstr ""
+
+#: src/Admin/Screens.php:74
+msgid "Run check"
+msgstr ""
+
+#: src/Admin/Screens.php:76
+msgid "Copy report"
+msgstr ""
+
+#: src/Admin/Screens.php:92
+msgid "Nothing is on until you tick a header and save. This plugin does not write .htaccess or server config, so deactivating it stops every header it sends. Preload is never added: it is very hard to undo."
+msgstr ""
+
+#: src/Admin/Screens.php:96
+msgid "On"
+msgstr ""
+
+#: src/Admin/Screens.php:96
+msgid "Header"
+msgstr ""
+
+#: src/Admin/Screens.php:96
+msgid "Value"
+msgstr ""
+
+#: src/Admin/Screens.php:96
+msgid "Override server"
+msgstr ""
+
+#: src/Admin/Screens.php:106
+msgid "Override"
+msgstr ""
+
+#: src/Admin/Screens.php:111
+msgid "Remove X-Powered-By where PHP allows (off by default)."
+msgstr ""
+
+#: src/Admin/Screens.php:112
+msgid "Preview of lines that will be sent"
+msgstr ""
+
+#: src/Admin/Screens.php:115
+msgid "(none. Nothing is switched on.)"
+msgstr ""
+
+#: src/Admin/Screens.php:117
+msgid "Save headers"
+msgstr ""
+
+#: src/Admin/Screens.php:119
+msgid "Turn every header this plugin sends back off?"
+msgstr ""
+
+#: src/Admin/Screens.php:122
+msgid "Turn all off"
+msgstr ""
+
+#: src/Plugin.php:64
+msgid "Security Headers & SSL"
+msgstr ""
+
+#: src/Plugin.php:71
+msgid "Installing this plugin changes nothing. Each header is switched on by you."
+msgstr ""
+
+#: src/Plugin.php:73
+msgid "Want your headers and SSL set up properly and kept that way? iWorks can do it on a yearly plan →"
+msgstr ""
+
+#: src/Plugin.php:80
+#: src/Plugin.php:81
+msgid "Security Headers"
+msgstr ""
+
+#: src/Plugin.php:113
+msgid "The check could not run. Refresh this page and try again. If you are no longer logged in, sign in first."
+msgstr ""
+
+#: src/Plugin.php:114
+msgid "Your login session expired. Refresh this page, then run the check again."
+msgstr ""
+
+#: src/Plugin.php:115
+msgid "The server took too long to answer. Try again. If it keeps happening, the loopback request to this site may be blocked."
+msgstr ""
+
+#: src/Plugin.php:116
+msgid "The server returned an error (HTTP 500). Look in wp-content/debug.log, then try again."
+msgstr ""
+
+#: src/Plugin.php:117
+msgid "Report copied."
+msgstr ""
+
+#: src/Support/Catalog.php:88
+msgid "HTTP Strict Transport Security (HSTS)"
+msgstr ""
+
+#: src/Support/Catalog.php:89
+msgid "Content-Security-Policy"
+msgstr ""
+
+#: src/Support/Catalog.php:90
+msgid "Content-Security-Policy-Report-Only"
+msgstr ""
+
+#: src/Support/Catalog.php:91
+msgid "X-Content-Type-Options"
+msgstr ""
+
+#: src/Support/Catalog.php:92
+msgid "X-Frame-Options"
+msgstr ""
+
+#: src/Support/Catalog.php:93
+msgid "Referrer-Policy"
+msgstr ""
+
+#: src/Support/Catalog.php:94
+msgid "Permissions-Policy"
+msgstr ""
+
+#: src/Support/Catalog.php:95
+msgid "Cross-Origin-Opener-Policy"
+msgstr ""
+
+#: src/Support/Catalog.php:96
+msgid "Remove X-Powered-By"
+msgstr ""
+
+#: src/Support/Catalog.php:107
+msgid "What this does: tells browsers to use HTTPS for a short time. What could break: visitors on HTTP bookmarks wait for the max-age to expire if you turn HTTPS off. Preload is not offered; it is very hard to undo."
+msgstr ""
+
+#: src/Support/Catalog.php:108
+msgid "What this does: reports CSP problems without blocking anything. What could break: nothing on the page; only extra reports in the browser console."
+msgstr ""
+
+#: src/Support/Catalog.php:109
+msgid "What this does: stops the browser guessing file types. What could break: a rare old script that relied on MIME sniffing."
+msgstr ""
+
+#: src/Support/Catalog.php:110
+msgid "What this does: stops other sites putting yours in an iframe. What could break: a page you intend to embed on another domain."
+msgstr ""
+
+#: src/Support/Catalog.php:111
+msgid "What this does: limits the URL sent as Referer. What could break: analytics that need the full referring path."
+msgstr ""
+
+#: src/Support/Catalog.php:112
+msgid "What this does: turns camera, microphone and geolocation off unless a page asks. What could break: a feature that needs those APIs."
+msgstr ""
+
+#: src/Support/Catalog.php:113
+msgid "What this does: isolates the browsing context. What could break: pop-ups that talk to the opener window."
+msgstr ""
+
+#: src/Support/Catalog.php:114
+msgid "What this does: hides the PHP version from X-Powered-By where PHP allows it. Off by default."
+msgstr ""
+
+#: src/Support/Checker.php:63
+msgid "X-Frame-Options is missing, but CSP frame-ancestors covers clickjacking."
+msgstr ""
+
+#: src/Support/Checker.php:109
+msgid "The site host could not be read."
+msgstr ""
+
+#: src/Support/Grader.php:39
+msgid "The browser can still guess file types."
+msgstr ""
+
+#: src/Support/Grader.php:42
+msgid "nosniff stops MIME sniffing."
+msgstr ""
+
+#: src/Support/Grader.php:44
+msgid "This is not nosniff."
+msgstr ""
+
+#: src/Support/Grader.php:54
+msgid "The browser can still use camera, microphone and location unless you say otherwise."
+msgstr ""
+
+#: src/Support/Grader.php:56
+msgid "A Permissions-Policy is present."
+msgstr ""
+
+#: src/Support/Grader.php:60
+msgid "The page is not isolated from other windows."
+msgstr ""
+
+#: src/Support/Grader.php:64
+msgid "Cross-Origin-Opener-Policy isolates the window."
+msgstr ""
+
+#: src/Support/Grader.php:66
+msgid "This COOP value is unusual. Check it."
+msgstr ""
+
+#: src/Support/Grader.php:68
+msgid "This header is not graded."
+msgstr ""
+
+#: src/Support/Grader.php:81
+msgid "The header is not sent."
+msgstr ""
+
+#: src/Support/Grader.php:84
+msgid "A version string is visible. That helps attackers pick an exploit."
+msgstr ""
+
+#: src/Support/Grader.php:86
+msgid "The header is present. Hiding it is safer."
+msgstr ""
+
+#: src/Support/Grader.php:106
+msgid "HSTS only applies on HTTPS. Serve the site over HTTPS first."
+msgstr ""
+
+#: src/Support/Grader.php:109
+msgid "Browsers are not told to stick to HTTPS."
+msgstr ""
+
+#: src/Support/Grader.php:112
+msgid "preload is set. Removing it from the HSTS preload list is slow and difficult. This plugin will not add preload."
+msgstr ""
+
+#: src/Support/Grader.php:119
+msgid "max-age is under 300 seconds, so HSTS barely lasts."
+msgstr ""
+
+#: src/Support/Grader.php:121
+msgid "HSTS is on with a max-age of at least 5 minutes."
+msgstr ""
+
+#: src/Support/Grader.php:130
+msgid "No Content-Security-Policy is set."
+msgstr ""
+
+#: src/Support/Grader.php:133
+msgid "The policy is present but very loose."
+msgstr ""
+
+#: src/Support/Grader.php:135
+msgid "A Content-Security-Policy is present."
+msgstr ""
+
+#: src/Support/Grader.php:144
+msgid "Other sites can put this page in an iframe unless CSP frame-ancestors is set."
+msgstr ""
+
+#: src/Support/Grader.php:148
+msgid "Clickjacking is restricted."
+msgstr ""
+
+#: src/Support/Grader.php:150
+msgid "ALLOW-FROM is obsolete in modern browsers."
+msgstr ""
+
+#: src/Support/Grader.php:159
+msgid "The full URL may be sent as Referer."
+msgstr ""
+
+#: src/Support/Grader.php:170
+msgid "A sensible Referrer-Policy is set."
+msgstr ""
+
+#: src/Support/Grader.php:173
+msgid "unsafe-url sends the full URL everywhere."
+msgstr ""
+
+#: src/Support/Grader.php:175
+msgid "Check this Referrer-Policy value."
+msgstr ""
+
+#: src/Support/Ssl.php:24
+msgid "OpenSSL is not available, so the certificate could not be tested."
+msgstr ""
+
+#. translators: 1: host, 2: error
+#: src/Support/Ssl.php:54
+#, php-format
+msgid "Could not open a TLS connection to %1$s: %2$s"
+msgstr ""
+
+#: src/Support/Ssl.php:67
+msgid "The TLS handshake did not return a certificate."
+msgstr ""
+
+#: src/Support/Ssl.php:75
+msgid "The certificate could not be parsed."
+msgstr ""
+
+#: src/Support/Ssl.php:99
+msgid "The certificate is valid for this host and its www twin."
+msgstr ""
+
+#: src/Support/Ssl.php:102
+msgid "The certificate has expired."
+msgstr ""
+
+#: src/Support/Ssl.php:105
+msgid "The certificate expires in under three weeks."
+msgstr ""
+
+#: src/Support/Ssl.php:108
+msgid "The certificate does not list this host and its www twin."
+msgstr ""
