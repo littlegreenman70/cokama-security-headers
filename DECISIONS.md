@@ -11,3 +11,4 @@
 | 2026-11-29 | Rate link still points at wordpress.org/plugins/iworksie-security-headers/ | Matches the rest of the suite footer. Not submitted from this work. |
 | 2026-11-29 | Tested up to 7.1 | Latest WordPress tag is 7.1.5. |
 | 2026-11-29 | Network activation runs install for each site | Version option and default settings only; installing still sends nothing. |
+| 2026-11-29 | Smoke test greps "Security Headers" not "Security Headers & SSL" | The page title is `esc_html()`'d, so the HTML has `&amp;`. Job 141474366638 failed on HTTP 200 because of that grep. Plugin output is unchanged. |

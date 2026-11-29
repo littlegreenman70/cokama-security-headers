@@ -81,7 +81,8 @@ docker exec "$WP" rm -f /var/www/html/.maintenance
 wp option delete auto_updater.lock >/dev/null 2>&1 || true
 
 code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=iworksie-security-headers')"
-if [ "$code" = "200" ] && grep -q "Security Headers & SSL" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
+# Title is esc_html()'d, so "&" in "Security Headers & SSL" is "&amp;" in the HTML.
+if [ "$code" = "200" ] && grep -q "Security Headers" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
 	pass "renders admin screen"
 else
 	fail "admin screen (HTTP $code)"

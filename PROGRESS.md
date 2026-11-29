@@ -6,3 +6,6 @@
 - Branch `claude/iworksie-security-headers-1.0.0` from main (README + LICENSE only).
 - Scaffolded from the suite layout. Leftover `iwiesa` / `SecurityAudit` / `iwielc` / `iwiedc`: zero.
 - SH1–SH8 drafted in src/. Next: composer install, lint, analyse, test, build, PR.
+- PR https://github.com/littlegreenman70/iworksie-security-headers/pull/1 open, not merged.
+- Local lint/analyse/test/build/Plugin Check 0/0 green on `bb45aa6`.
+- Smoke jobs failed: grep of "Security Headers & SSL" vs HTML `&amp;` (job 141474366638, HTTP 200). Fixed `bin/smoke-test.sh` only.
