@@ -100,15 +100,51 @@ else
 	fail "front-end header missing"
 fi
 
-NONCE="$(sed -n 's/.*"nonce":"\([a-f0-9]*\)".*/\1/p' "$WORK/page.html" | head -1)"
+NONCE="$(python3 - "$WORK/page.html" <<'PY'
+import json, sys
+html = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+key = "var iwieshAdmin = "
+start = html.find(key)
+if start < 0:
+    sys.exit(0)
+rest = html[start + len(key):]
+depth = 0
+end = None
+in_str = False
+esc = False
+for i, ch in enumerate(rest):
+    if in_str:
+        if esc:
+            esc = False
+        elif ch == "\\":
+            esc = True
+        elif ch == '"':
+            in_str = False
+        continue
+    if ch == '"':
+        in_str = True
+        continue
+    if ch == "{":
+        depth += 1
+    elif ch == "}":
+        depth -= 1
+        if depth == 0:
+            end = i + 1
+            break
+if end is None:
+    sys.exit(0)
+obj = json.loads(rest[:end])
+print(obj.get("nonce", ""))
+PY
+)"
 if [ -z "$NONCE" ]; then
-	fail "admin page had no check nonce"
+	fail "admin page had no iwieshAdmin nonce"
 else
-	AJAX="$("${C[@]}" -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
+	AJAX="$("${C[@]}" -e 'http://localhost/wp-admin/admin.php?page=iworksie-security-headers' -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
 	if [ "$AJAX" = "200" ] && grep -q '"success":true' "$WORK/ajax.json"; then
 		pass "check AJAX succeeds"
 	else
-		fail "check AJAX (HTTP $AJAX)"
+		fail "check AJAX (HTTP $AJAX nonce_len=${#NONCE})"
 		head -c 400 "$WORK/ajax.json" || true
 		echo
 	fi
