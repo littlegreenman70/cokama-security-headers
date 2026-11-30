@@ -1,6 +1,6 @@
 <?php
 /**
- * Header keys, recommended values, and what could break (SH3).
+ * Header keys, recommended values, and what could break.
  *
  * @package IWorksIE\SecurityHeaders
  */
@@ -22,14 +22,37 @@ final class Catalog {
 	const COOP        = 'cross_origin_opener_policy';
 	const XPWR        = 'x_powered_by_remove';
 
+	const HSTS_MAX_AGE_CAP = 31536000;
+	const HSTS_DEFAULT_AGE = 300;
+	const HSTS_WARN_AGE    = 86400;
+	const HSTS_FORGET_DAYS = 30;
+
 	/**
-	 * Headers that can be sent (not leak flags).
+	 * Headers that can be sent (not leak flags, not enforced CSP).
 	 *
 	 * @return array<int,string>
 	 */
 	public static function sendable_ids() {
 		return array(
 			self::HSTS,
+			self::CSPRO,
+			self::XCTO,
+			self::XFO,
+			self::REFERRER,
+			self::PERMISSIONS,
+			self::COOP,
+		);
+	}
+
+	/**
+	 * Headers graded on the check screen, including enforced CSP.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function checkable_ids() {
+		return array(
+			self::HSTS,
+			self::CSP,
 			self::CSPRO,
 			self::XCTO,
 			self::XFO,
@@ -68,7 +91,7 @@ final class Catalog {
 	 */
 	public static function recommended( $id ) {
 		$rec = array(
-			self::HSTS        => 'max-age=300',
+			self::HSTS        => 'max-age=' . self::HSTS_DEFAULT_AGE,
 			self::CSPRO       => "default-src 'self'",
 			self::XCTO        => 'nosniff',
 			self::XFO         => 'SAMEORIGIN',
@@ -80,6 +103,8 @@ final class Catalog {
 	}
 
 	/**
+	 * Return a translatable label for a catalog id.
+	 *
 	 * @param string $id Catalog id.
 	 * @return string
 	 */
@@ -99,12 +124,15 @@ final class Catalog {
 	}
 
 	/**
+	 * Return the risk line shown under a header on the Set screen.
+	 *
 	 * @param string $id Catalog id.
 	 * @return string
 	 */
 	public static function risk_line( $id ) {
 		$lines = array(
-			self::HSTS        => __( 'What this does: tells browsers to use HTTPS for a short time. What could break: visitors on HTTP bookmarks wait for the max-age to expire if you turn HTTPS off. Preload is not offered; it is very hard to undo.', 'iworksie-security-headers' ),
+			self::HSTS        => __( 'What this does: tells browsers to use HTTPS for a short time. What could break: visitors on HTTP bookmarks wait for the max-age to expire if you turn HTTPS off. Preload is never sent. max-age is capped at one year. Turning the header off cannot undo a value already stored in browsers.', 'iworksie-security-headers' ),
+			self::CSP         => __( 'Checked only. This plugin does not send an enforcing Content-Security-Policy, because a first guess can blank the front end. Use Report-Only first.', 'iworksie-security-headers' ),
 			self::CSPRO       => __( 'What this does: reports CSP problems without blocking anything. What could break: nothing on the page; only extra reports in the browser console.', 'iworksie-security-headers' ),
 			self::XCTO        => __( 'What this does: stops the browser guessing file types. What could break: a rare old script that relied on MIME sniffing.', 'iworksie-security-headers' ),
 			self::XFO         => __( 'What this does: stops other sites putting yours in an iframe. What could break: a page you intend to embed on another domain.', 'iworksie-security-headers' ),
@@ -114,5 +142,61 @@ final class Catalog {
 			self::XPWR        => __( 'What this does: hides the PHP version from X-Powered-By where PHP allows it. Off by default.', 'iworksie-security-headers' ),
 		);
 		return isset( $lines[ $id ] ) ? $lines[ $id ] : '';
+	}
+
+	/**
+	 * Allowed Referrer-Policy tokens.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function allowed_referrer_policies() {
+		return array(
+			'no-referrer',
+			'no-referrer-when-downgrade',
+			'origin',
+			'origin-when-cross-origin',
+			'same-origin',
+			'strict-origin',
+			'strict-origin-when-cross-origin',
+			'unsafe-url',
+		);
+	}
+
+	/**
+	 * Allowed Cross-Origin-Opener-Policy tokens.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function allowed_coop_values() {
+		return array(
+			'same-origin',
+			'same-origin-allow-popups',
+			'unsafe-none',
+		);
+	}
+
+	/**
+	 * Human list of allowed values for a sendable header, or empty if free text.
+	 *
+	 * @param string $id Catalog id.
+	 * @return string
+	 */
+	public static function allowed_help( $id ) {
+		if ( self::XFO === $id ) {
+			return 'DENY, SAMEORIGIN';
+		}
+		if ( self::XCTO === $id ) {
+			return 'nosniff';
+		}
+		if ( self::REFERRER === $id ) {
+			return implode( ', ', self::allowed_referrer_policies() );
+		}
+		if ( self::COOP === $id ) {
+			return implode( ', ', self::allowed_coop_values() );
+		}
+		if ( self::PERMISSIONS === $id ) {
+			return __( 'items of the form feature=(...) separated by commas, for example camera=(), microphone=()', 'iworksie-security-headers' );
+		}
+		return '';
 	}
 }
