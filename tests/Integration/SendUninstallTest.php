@@ -70,7 +70,10 @@ final class SendUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_uninstall_file_targets_only_this_prefix() {
 		$src = (string) file_get_contents( dirname( __DIR__, 2 ) . '/uninstall.php' );
-		$this->assertStringContainsString( "\$iwiesh_prefix = 'iwiesh_'", $src );
+		$this->assertStringContainsString( 'Installer::uninstall()', $src );
 		$this->assertStringNotContainsString( 'DROP TABLE', $src );
+		$installer = (string) file_get_contents( dirname( __DIR__, 2 ) . '/src/Support/Installer.php' );
+		$this->assertStringContainsString( "'number' => 0", $installer );
+		$this->assertStringContainsString( "\$prefix = 'iwiesh_'", $installer );
 	}
 }
