@@ -66,9 +66,9 @@ docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-security-heade
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
 if wp plugin activate iworksie-security-headers >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-security-headers --field=version)" = "1.0.0" ]; then pass "version 1.0.0"; else fail "version"; fi
+if [ "$(wp plugin get iworksie-security-headers --field=version)" = "1.0.1" ]; then pass "version 1.0.1"; else fail "version"; fi
 
-if [ "$(wp option get iwiesh_db_version)" = "1" ]; then pass "writes version option only"; else fail "version option"; fi
+if [ "$(wp option get iwiesh_db_version)" = "1.0.1" ]; then pass "writes version option only"; else fail "version option"; fi
 BEFORE="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 AFTER="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 if [ "$BEFORE" = "$AFTER" ]; then pass "home and site URL unchanged"; else fail "URLs changed"; fi
@@ -81,11 +81,31 @@ docker exec "$WP" rm -f /var/www/html/.maintenance
 wp option delete auto_updater.lock >/dev/null 2>&1 || true
 
 code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=iworksie-security-headers')"
-# Title is esc_html()'d, so "&" in "Security Headers & SSL" is "&amp;" in the HTML.
-if [ "$code" = "200" ] && grep -q "Security Headers" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
+if [ "$code" = "200" ] && grep -q "Security Headers &amp; SSL" "$WORK/page.html" && ! grep -q "&amp;amp;" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
 	pass "renders admin screen"
 else
 	fail "admin screen (HTTP $code)"
+fi
+
+wp eval '
+$s = \IWorksIE\SecurityHeaders\Support\Settings::get();
+$s["headers"]["x_content_type_options"]["enabled"] = true;
+$s["headers"]["x_content_type_options"]["value"] = "nosniff";
+\IWorksIE\SecurityHeaders\Support\Settings::save( $s );
+' >/dev/null
+HEADS="$("${C[@]}" -sI 'http://localhost/')"
+if echo "$HEADS" | grep -qi 'X-Content-Type-Options: nosniff'; then
+	pass "sends X-Content-Type-Options"
+else
+	fail "front-end header missing"
+fi
+
+NONCE="$(wp eval 'echo wp_create_nonce( "iwiesh_check" );' --user=smokeadmin)"
+AJAX="$("${C[@]}" -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
+if [ "$AJAX" = "200" ] && grep -q '"success":true' "$WORK/ajax.json"; then
+	pass "check AJAX succeeds"
+else
+	fail "check AJAX (HTTP $AJAX)"
 fi
 
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"

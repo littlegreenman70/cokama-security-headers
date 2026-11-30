@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie Security Headers & SSL
  * Plugin URI:        https://iworks.ie/wp-tools/security-headers/
  * Description:       Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIESH_VERSION', '1.0.0' );
+define( 'IWIESH_VERSION', '1.0.1' );
 define( 'IWIESH_FILE', __FILE__ );
 define( 'IWIESH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIESH_URL', plugin_dir_url( __FILE__ ) );
