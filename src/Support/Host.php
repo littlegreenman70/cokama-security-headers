@@ -1,6 +1,6 @@
 <?php
 /**
- * Same-site host matching, including the www twin (L6).
+ * Same-site host matching, including the www twin.
  *
  * @package IWorksIE\SecurityHeaders
  */

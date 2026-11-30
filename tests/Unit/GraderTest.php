@@ -1,6 +1,6 @@
 <?php
 /**
- * Header grading (SH1).
+ * Header grading.
  *
  * @package IWorksIE\SecurityHeaders
  */
