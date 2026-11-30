@@ -3,6 +3,10 @@
 
 	var cfg = window.iwieshAdmin || {};
 
+	function str(key) {
+		return (cfg.strings && cfg.strings[key]) || '';
+	}
+
 	function showError(message) {
 		var el = document.getElementById('iwiesh-error');
 		if (!el) {
@@ -26,20 +30,19 @@
 	}
 
 	function failMessage(jqXHR, textStatus) {
-		var strings = cfg.strings || {};
 		if (jqXHR && (jqXHR.status === 403 || (jqXHR.responseText && jqXHR.responseText.indexOf('-1') !== -1))) {
-			return strings.nonceFailed || strings.ajaxFailed;
+			return str('nonceFailed') || str('ajaxFailed');
 		}
 		if (jqXHR && jqXHR.status === 500) {
-			return strings.server || strings.ajaxFailed;
+			return str('server') || str('ajaxFailed');
 		}
 		if (textStatus === 'timeout') {
-			return strings.timeout || strings.ajaxFailed;
+			return str('timeout') || str('ajaxFailed');
 		}
 		if (jqXHR && jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message) {
 			return jqXHR.responseJSON.data.message;
 		}
-		return strings.ajaxFailed;
+		return str('ajaxFailed');
 	}
 
 	function esc(s) {
@@ -50,15 +53,26 @@
 
 	function gradeLabel(g) {
 		if (g === 'good') {
-			return 'Good';
+			return str('good');
 		}
 		if (g === 'needs_attention') {
-			return 'Needs attention';
+			return str('needsAttention');
 		}
 		if (g === 'missing') {
-			return 'Missing';
+			return str('missing');
 		}
-		return "Couldn't test";
+		return str('couldntTest');
+	}
+
+	function contextCell(ctx) {
+		if (!ctx) {
+			return esc(str('couldntTest'));
+		}
+		var label = gradeLabel(ctx.grade);
+		if (ctx.why) {
+			return esc(label) + '<br /><span class="description">' + esc(ctx.why) + '</span>';
+		}
+		return esc(label);
 	}
 
 	function renderCheck(check) {
@@ -68,33 +82,48 @@
 		}
 		var html = '';
 		if (!check.loopback_ok) {
-			html += '<div class="notice notice-error"><p><strong>Couldn\'t test the live response.</strong> ' + esc(check.loopback_err || '') + ' Check that WordPress can request its own URL (loopback). The table below still shows what this plugin would send.</p></div>';
+			html += '<div class="notice notice-error"><p><strong>' + esc(str('loopbackBanner')) + '</strong> ' + esc(check.loopback_err || '') + ' ' + esc(str('loopbackHelp')) + '</p></div>';
 		}
-		html += '<table class="widefat striped"><thead><tr><th>Header</th><th>Grade</th><th>Value seen</th><th>Why</th></tr></thead><tbody>';
+		html += '<table class="widefat striped"><thead><tr><th>' + esc(str('header')) + '</th><th>' + esc(str('home')) + '</th><th>' + esc(str('login')) + '</th><th>' + esc(str('admin')) + '</th><th>' + esc(str('why')) + '</th></tr></thead><tbody>';
 		Object.keys(check.headers || {}).forEach(function (id) {
 			var row = check.headers[id];
-			html += '<tr><td>' + esc(row.name) + '</td><td>' + esc(gradeLabel(row.grade)) + '</td><td><code>' + esc(row.value || '') + '</code></td><td>' + esc(row.why || '') + '</td></tr>';
+			var ctx = row.contexts || {};
+			html += '<tr><td>' + esc(row.name) + '</td><td>' + contextCell(ctx.home) + '</td><td>' + contextCell(ctx.login) + '</td><td>' + contextCell(ctx.admin) + '</td><td>' + esc(row.why || '') + '</td></tr>';
 		});
 		html += '</tbody></table>';
-		html += '<h2>Information leaks</h2><table class="widefat striped"><tbody>';
+		html += '<h2>' + esc(str('leaks')) + '</h2><table class="widefat striped"><tbody>';
 		Object.keys(check.leaks || {}).forEach(function (id) {
 			var row = check.leaks[id];
 			html += '<tr><td>' + esc(row.name) + '</td><td>' + esc(gradeLabel(row.grade)) + '</td><td>' + esc(row.value || '') + '</td><td>' + esc(row.why || '') + '</td></tr>';
 		});
 		html += '</tbody></table>';
 		var ssl = check.ssl || {};
-		html += '<h2>HTTPS</h2><p>Home and Site URL use HTTPS: ' + (ssl.home_https ? 'yes' : 'no') + '</p>';
+		var yesNo = ssl.home_https ? str('yes') : str('no');
+		html += '<h2>' + esc(str('https')) + '</h2><p>' + esc(str('httpsYesNo').replace('%s', yesNo)) + '</p>';
 		(ssl.redirects || []).forEach(function (r) {
 			html += '<p>' + esc(r.url) + ' → ' + esc(r.location || r.error || '') + ' (' + esc(gradeLabel(r.grade)) + ')</p>';
 		});
 		var cert = ssl.cert || {};
-		if (cert.error) {
-			html += '<div class="notice notice-error"><p>Certificate: Couldn\'t test. ' + esc(cert.error) + '</p></div>';
+		if (cert.grade === 'couldnt_test' || cert.error) {
+			html += '<div class="notice notice-error"><p>' + esc(str('certificate')) + ': ' + esc(str('couldntTest')) + '. ' + esc(cert.error || cert.why || '') + '</p></div>';
 		} else {
-			html += '<p>Issuer: ' + esc(cert.issuer || '') + '. Days left: ' + esc(cert.days_left) + '. ' + esc(cert.why || '') + '</p>';
+			html += '<p>' + esc(
+				str('issuerDays')
+					.replace('%1$s', cert.issuer || '')
+					.replace('%2$s', String(cert.days_left))
+					.replace('%3$s', cert.why || '')
+			) + '</p>';
 		}
 		var mixed = ssl.mixed || {};
-		html += '<p>Mixed content on the home page: ' + esc(mixed.count || 0) + '</p>';
+		var mixedShown;
+		if (mixed.grade === 'couldnt_test') {
+			mixedShown = str('couldntTest') + (mixed.why ? '. ' + mixed.why : '');
+		} else if (typeof mixed.count === 'number') {
+			mixedShown = String(mixed.count);
+		} else {
+			mixedShown = str('couldntTest');
+		}
+		html += '<p>' + esc(str('mixed').replace('%s', mixedShown)) + '</p>';
 		if (mixed.samples && mixed.samples.length) {
 			html += '<ol>';
 			mixed.samples.forEach(function (u) {
@@ -102,7 +131,7 @@
 			});
 			html += '</ol>';
 		}
-		html += '<h2>What this plugin would send</h2><pre>' + esc((check.would_send || []).join('\n') || '(none)') + '</pre>';
+		html += '<h2>' + esc(str('wouldSend')) + '</h2><pre>' + esc((check.would_send || []).join('\n') || str('none')) + '</pre>';
 		box.innerHTML = html;
 	}
 
@@ -117,7 +146,7 @@
 			})
 				.done(function (res) {
 					if (!res || !res.success) {
-						showError((res && res.data && res.data.message) || (cfg.strings && cfg.strings.ajaxFailed) || '');
+						showError((res && res.data && res.data.message) || str('ajaxFailed'));
 						return;
 					}
 					renderCheck(res.data.check || {});
@@ -149,20 +178,41 @@
 			}
 		});
 
+		$('#iwiesh-suggest-csp').on('click', function () {
+			hideError();
+			$.ajax({
+				url: cfg.ajaxUrl,
+				method: 'POST',
+				timeout: 30000,
+				data: { action: 'iwiesh_suggest_csp', nonce: cfg.nonce }
+			})
+				.done(function (res) {
+					if (!res || !res.success || !res.data || !res.data.policy) {
+						showError((res && res.data && res.data.message) || str('suggestFailed'));
+						return;
+					}
+					var input = $('#iwiesh-set-form input[data-header="Content-Security-Policy-Report-Only"]');
+					input.val(res.data.policy).trigger('input');
+				})
+				.fail(function (jqXHR, textStatus) {
+					showError(failMessage(jqXHR, textStatus));
+				});
+		});
+
 		$('#iwiesh-set-form').on('change input', 'input', function () {
 			var lines = [];
 			$('#iwiesh-set-form tbody tr').each(function () {
-				var on = $(this).find('input[type="checkbox"]').first().is(':checked');
+				var on = $(this).find('td:first input[type="checkbox"]').first().is(':checked');
 				if (!on) {
 					return;
 				}
-				var label = $(this).find('strong').text();
-				var val = $(this).find('input[type="text"]').val();
-				lines.push(label + ': ' + val);
+				var field = $(this).find('input[type="text"]');
+				var http = field.attr('data-header') || $(this).find('strong').text();
+				lines.push(http + ': ' + field.val());
 			});
 			var pre = document.getElementById('iwiesh-preview');
 			if (pre) {
-				pre.textContent = lines.length ? lines.join('\n') : '(none. Nothing is switched on.)';
+				pre.textContent = lines.length ? lines.join('\n') : str('none');
 			}
 		});
 	});

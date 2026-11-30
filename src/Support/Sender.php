@@ -1,6 +1,6 @@
 <?php
 /**
- * Send enabled headers on the front end, admin and login (SH3, SH4).
+ * Send enabled headers on the front end, admin and login.
  *
  * @package IWorksIE\SecurityHeaders
  */
@@ -8,11 +8,13 @@
 namespace IWorksIE\SecurityHeaders\Support;
 
 /**
- * header() sender.
+ * header() sender. HSTS is sent only over HTTPS.
  */
 final class Sender {
 
 	/**
+	 * Hook send_headers, admin_init and login_init.
+	 *
 	 * @return void
 	 */
 	public static function hooks() {
@@ -22,6 +24,8 @@ final class Sender {
 	}
 
 	/**
+	 * Send the planned headers if none have gone out yet.
+	 *
 	 * @return void
 	 */
 	public static function send() {
@@ -38,7 +42,7 @@ final class Sender {
 	}
 
 	/**
-	 * Headers this plugin would send, skipping ones already present unless Override is on (SH4).
+	 * Headers this plugin would send, skipping ones already present unless Override is on.
 	 *
 	 * @param array<string,true>|null $present Lowercase names already queued.
 	 * @return array<int,array{name:string,value:string,replace:bool}>
@@ -49,9 +53,13 @@ final class Sender {
 		}
 		$settings = Settings::get();
 		$out      = array();
+		$ssl      = function_exists( 'is_ssl' ) ? is_ssl() : false;
 		foreach ( Catalog::sendable_ids() as $id ) {
 			$row = isset( $settings['headers'][ $id ] ) ? $settings['headers'][ $id ] : array();
 			if ( empty( $row['enabled'] ) ) {
+				continue;
+			}
+			if ( Catalog::HSTS === $id && ! $ssl ) {
 				continue;
 			}
 			$name = Catalog::http_name( $id );
@@ -67,6 +75,16 @@ final class Sender {
 				'value'   => $value,
 				'replace' => ! empty( $row['override'] ),
 			);
+		}
+		if ( $ssl && Settings::hsts_forget_active() ) {
+			$hsts_on = ! empty( $settings['headers'][ Catalog::HSTS ]['enabled'] );
+			if ( ! $hsts_on && ! isset( $present['strict-transport-security'] ) ) {
+				$out[] = array(
+					'name'    => 'Strict-Transport-Security',
+					'value'   => 'max-age=0',
+					'replace' => true,
+				);
+			}
 		}
 		return $out;
 	}
