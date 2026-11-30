@@ -100,12 +100,18 @@ else
 	fail "front-end header missing"
 fi
 
-NONCE="$(wp eval 'echo wp_create_nonce( "iwiesh_check" );' --user=smokeadmin)"
-AJAX="$("${C[@]}" -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
-if [ "$AJAX" = "200" ] && grep -q '"success":true' "$WORK/ajax.json"; then
-	pass "check AJAX succeeds"
+NONCE="$(sed -n 's/.*"nonce":"\([a-f0-9]*\)".*/\1/p' "$WORK/page.html" | head -1)"
+if [ -z "$NONCE" ]; then
+	fail "admin page had no check nonce"
 else
-	fail "check AJAX (HTTP $AJAX)"
+	AJAX="$("${C[@]}" -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
+	if [ "$AJAX" = "200" ] && grep -q '"success":true' "$WORK/ajax.json"; then
+		pass "check AJAX succeeds"
+	else
+		fail "check AJAX (HTTP $AJAX)"
+		head -c 400 "$WORK/ajax.json" || true
+		echo
+	fi
 fi
 
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"

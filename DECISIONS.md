@@ -20,3 +20,4 @@
 | 2026-11-30 | Enforcing CSP is check-only | Sending a first-guess CSP can blank the front end. Report-Only is still sendable. |
 | 2026-11-30 | HSTS warning stays under the field at all times | Visible before a long max-age is saved, not only after. Save still adds an admin notice when max-age is over 1 day or includeSubDomains is on. |
 | 2026-11-30 | get_sites number 0 | WordPress treats 0 as no LIMIT, so every site is visited on network activate and uninstall. |
+| 2026-11-30 | Smoke AJAX nonce comes from the admin page, not WP-CLI | Logged-in nonces include the cookie session token. A WP-CLI nonce is a different session and returns HTTP 403. |
