@@ -17,3 +17,8 @@
 - Live iworks.ie will not be touched. Target version 1.0.1. PHP 7.4.
 - Fixes 1-17 plus docs: HSTS sanitiser, failed loopback, cert verify, sslverify true, smoke body grep, max-age=0 forget, CSP check row, HSTS HTTPS-only, admin login redirect, header validation, mixed content, CSP hosts, suggest-policy AJAX, autoload, JS i18n, saved notices, multisite uninstall.
 - Local: composer lint, analyse, 23 unit tests, 16 integration tests (1 skipped off-multisite). PHPCompatibilityWP 7.4- clean.
+
+## 2026-11-30 (1.2.19)
+
+- Version aligned to 1.2.19 with the rest of the iWorks.ie suite. No functional changes.
+- Added `== Screenshots ==` captions for wordpress.org assets.

@@ -4,7 +4,7 @@ Tags: security, headers, hsts, csp, ssl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,18 @@ Browsers keep forcing HTTPS until the max-age they already stored expires. Deact
 
 Yes. There is no paid upgrade inside this plugin.
 
+== Screenshots ==
+
+1. Header check results with grades for the home, login and admin responses.
+2. HTTPS and certificate checks, including the www twin.
+3. Set headers, with HSTS options and a live preview. Preload is never sent.
+4. The max-age=0 turn-off offer when you switch HSTS off.
+5. Report ready to copy for a developer or host.
+
 == Changelog ==
+
+= 1.2.19 =
+* Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 * Rebuild HSTS from parsed directives only, drop preload, and cap max-age at one year.
@@ -69,6 +80,9 @@ Yes. There is no paid upgrade inside this plugin.
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.19 =
+Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 Safer HSTS handling and honest grades when a check cannot run.

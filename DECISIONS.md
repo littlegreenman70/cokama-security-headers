@@ -21,3 +21,4 @@
 | 2026-11-30 | HSTS warning stays under the field at all times | Visible before a long max-age is saved, not only after. Save still adds an admin notice when max-age is over 1 day or includeSubDomains is on. |
 | 2026-11-30 | get_sites number 0 | WordPress treats 0 as no LIMIT, so every site is visited on network activate and uninstall. |
 | 2026-11-30 | Smoke AJAX nonce comes from `iwieshAdmin` on the admin page | Logged-in nonces include the cookie session token. A WP-CLI nonce is a different session. A greedy `"nonce"` grep can pick WordPress's REST nonce instead and return HTTP 403. |
+| 2026-11-30 | Bump plugin and `Installer::VERSION` to 1.2.19 | Align with the suite. No functional changes. |

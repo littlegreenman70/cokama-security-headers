@@ -12,7 +12,7 @@ if ( ! defined( 'WPINC' ) ) {
 	define( 'WPINC', 'wp-includes' );
 }
 if ( ! defined( 'IWIESH_VERSION' ) ) {
-	define( 'IWIESH_VERSION', '1.0.1' );
+	define( 'IWIESH_VERSION', '1.2.19' );
 }
 if ( ! defined( 'IWIESH_FILE' ) ) {
 	define( 'IWIESH_FILE', '/tmp/iworksie-security-headers/iworksie-security-headers.php' );
