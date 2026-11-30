@@ -8,8 +8,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', '/tmp/wordpress/' );
 }
+if ( ! defined( 'WPINC' ) ) {
+	define( 'WPINC', 'wp-includes' );
+}
 if ( ! defined( 'IWIESH_VERSION' ) ) {
-	define( 'IWIESH_VERSION', '1.0.0' );
+	define( 'IWIESH_VERSION', '1.0.1' );
 }
 if ( ! defined( 'IWIESH_FILE' ) ) {
 	define( 'IWIESH_FILE', '/tmp/iworksie-security-headers/iworksie-security-headers.php' );

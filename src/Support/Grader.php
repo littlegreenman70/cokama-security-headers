@@ -1,6 +1,6 @@
 <?php
 /**
- * Grade observed header values (SH1).
+ * Grade observed header values without talking to the network.
  *
  * @package IWorksIE\SecurityHeaders
  */
@@ -8,7 +8,7 @@
 namespace IWorksIE\SecurityHeaders\Support;
 
 /**
- * Pure grading. Grades: good, needs_attention, missing, couldnt_test.
+ * Pure grading. Grades are good, needs_attention, missing, and couldnt_test.
  */
 final class Grader {
 
@@ -18,6 +18,8 @@ final class Grader {
 	const COULDNT_TEST    = 'couldnt_test';
 
 	/**
+	 * Grade one header value.
+	 *
 	 * @param string      $id    Catalog id.
 	 * @param string|null $value Header value, or null if absent. Empty string is absent.
 	 * @param bool        $https Whether the request was HTTPS.
@@ -97,6 +99,8 @@ final class Grader {
 	}
 
 	/**
+	 * Grade Strict-Transport-Security.
+	 *
 	 * @param string $value Value.
 	 * @param bool   $https HTTPS.
 	 * @return array{grade:string,why:string}
@@ -122,6 +126,8 @@ final class Grader {
 	}
 
 	/**
+	 * Grade Content-Security-Policy or Report-Only.
+	 *
 	 * @param string $value Value.
 	 * @return array{grade:string,why:string}
 	 */
@@ -136,6 +142,8 @@ final class Grader {
 	}
 
 	/**
+	 * Grade X-Frame-Options.
+	 *
 	 * @param string $value Value.
 	 * @return array{grade:string,why:string}
 	 */
@@ -151,6 +159,8 @@ final class Grader {
 	}
 
 	/**
+	 * Grade Referrer-Policy.
+	 *
 	 * @param string $value Value.
 	 * @return array{grade:string,why:string}
 	 */
@@ -176,6 +186,8 @@ final class Grader {
 	}
 
 	/**
+	 * Pack a grade and a reason.
+	 *
 	 * @param string $grade Grade.
 	 * @param string $why   Why.
 	 * @return array{grade:string,why:string}
