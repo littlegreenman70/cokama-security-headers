@@ -2,17 +2,17 @@
 /**
  * Per-header value checks reject bad XFO, XCTO, Referrer-Policy and Permissions-Policy.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Unit;
+namespace Cokama\SecurityHeaders\Tests\Unit;
 
-use IWorksIE\SecurityHeaders\Support\Catalog;
-use IWorksIE\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Catalog;
+use Cokama\SecurityHeaders\Support\Settings;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Settings::validate_header_value
+ * @covers \Cokama\SecurityHeaders\Support\Settings::validate_header_value
  */
 final class HeaderValidationTest extends TestCase {
 

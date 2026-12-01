@@ -2,10 +2,10 @@
 /**
  * Plain-text report of findings, for copy and paste.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Copy-to-clipboard report. Failed fetches are written as Couldn't test, never as a pass.
@@ -20,7 +20,7 @@ final class Report {
 	 */
 	public static function text( $check ) {
 		$lines   = array();
-		$lines[] = 'iWorks.ie Security Headers & SSL report';
+		$lines[] = 'Cokama Security Headers & SSL report';
 		$lines[] = 'Home: ' . ( isset( $check['home_url'] ) ? $check['home_url'] : '' );
 		$lines[] = 'Site: ' . ( isset( $check['site_url'] ) ? $check['site_url'] : '' );
 		$lines[] = '';

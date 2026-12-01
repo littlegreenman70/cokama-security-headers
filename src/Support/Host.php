@@ -2,10 +2,10 @@
 /**
  * Same-site host matching, including the www twin.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * URL / host helpers that do not call WordPress.

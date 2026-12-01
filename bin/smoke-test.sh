@@ -12,7 +12,7 @@ BUILD="$(cd "${2:?built plugin dir}" && pwd)"
 CORE="${3:-}"
 WPCLI_PHAR="${WPCLI_PHAR:-$(dirname "$0")/wp-cli.phar}"
 
-NAME="iwiesh-smoke-$$"
+NAME="cokama-sh-smoke-$$"
 NET="${NAME}-net"
 DB="${NAME}-db"
 WP="${NAME}-wp"
@@ -62,13 +62,13 @@ wp core install --url=http://localhost --title=Smoke --admin_user=smokeadmin --a
 WPV="$(wp core version)"
 echo "   WordPress $WPV, PHP $PHPV"
 
-docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-security-headers"
+docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-security-headers"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
-if wp plugin activate iworksie-security-headers >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-security-headers --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
+if wp plugin activate cokama-security-headers >/dev/null; then pass "activates"; else fail "activate"; fi
+if [ "$(wp plugin get cokama-security-headers --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
 
-if [ "$(wp option get iwiesh_db_version)" = "1.2.19" ]; then pass "writes version option only"; else fail "version option"; fi
+if [ "$(wp option get cokama_sh_db_version)" = "1.2.19" ]; then pass "writes version option only"; else fail "version option"; fi
 BEFORE="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 AFTER="$(wp eval 'echo implode(",", array(home_url(), site_url()));')"
 if [ "$BEFORE" = "$AFTER" ]; then pass "home and site URL unchanged"; else fail "URLs changed"; fi
@@ -80,18 +80,18 @@ C=(curl -sS --resolve "localhost:80:$IP" -b "$WORK/jar" -c "$WORK/jar")
 docker exec "$WP" rm -f /var/www/html/.maintenance
 wp option delete auto_updater.lock >/dev/null 2>&1 || true
 
-code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=iworksie-security-headers')"
-if [ "$code" = "200" ] && grep -q "Security Headers &amp; SSL" "$WORK/page.html" && ! grep -q "&amp;amp;" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
+code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=cokama-security-headers')"
+if [ "$code" = "200" ] && grep -q "Security Headers &amp; SSL" "$WORK/page.html" && ! grep -q "&amp;amp;" "$WORK/page.html" && grep -q "More free Cokama plugins by iWorks Ireland" "$WORK/page.html"; then
 	pass "renders admin screen"
 else
 	fail "admin screen (HTTP $code)"
 fi
 
 wp eval '
-$s = \IWorksIE\SecurityHeaders\Support\Settings::get();
+$s = \Cokama\SecurityHeaders\Support\Settings::get();
 $s["headers"]["x_content_type_options"]["enabled"] = true;
 $s["headers"]["x_content_type_options"]["value"] = "nosniff";
-\IWorksIE\SecurityHeaders\Support\Settings::save( $s );
+\Cokama\SecurityHeaders\Support\Settings::save( $s );
 ' >/dev/null
 HEADS="$("${C[@]}" -sI 'http://localhost/')"
 if echo "$HEADS" | grep -qi 'X-Content-Type-Options: nosniff'; then
@@ -103,7 +103,7 @@ fi
 NONCE="$(python3 - "$WORK/page.html" <<'PY'
 import json, sys
 html = open(sys.argv[1], encoding="utf-8", errors="replace").read()
-key = "var iwieshAdmin = "
+key = "var cokama_shAdmin = "
 start = html.find(key)
 if start < 0:
     sys.exit(0)
@@ -138,9 +138,9 @@ print(obj.get("nonce", ""))
 PY
 )"
 if [ -z "$NONCE" ]; then
-	fail "admin page had no iwieshAdmin nonce"
+	fail "admin page had no cokama_shAdmin nonce"
 else
-	AJAX="$("${C[@]}" -e 'http://localhost/wp-admin/admin.php?page=iworksie-security-headers' -o "$WORK/ajax.json" -w '%{http_code}' -d "action=iwiesh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
+	AJAX="$("${C[@]}" -e 'http://localhost/wp-admin/admin.php?page=cokama-security-headers' -o "$WORK/ajax.json" -w '%{http_code}' -d "action=cokama_sh_do_check&nonce=${NONCE}" 'http://localhost/wp-admin/admin-ajax.php')"
 	if [ "$AJAX" = "200" ] && grep -q '"success":true' "$WORK/ajax.json"; then
 		pass "check AJAX succeeds"
 	else
@@ -151,16 +151,16 @@ else
 fi
 
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"
-if grep -E 'iworksie-security-headers|iwiesh' "$WORK/debug.log" > "$WORK/ours.log"; then
+if grep -E 'cokama-security-headers|cokama_sh' "$WORK/debug.log" > "$WORK/ours.log"; then
 	fail "PHP notices from this plugin:"
 	head -20 "$WORK/ours.log"
 else
 	pass "no PHP notices from this plugin"
 fi
 
-wp plugin deactivate iworksie-security-headers >/dev/null
-wp plugin uninstall iworksie-security-headers >/dev/null
-LEFT="$(wp option list --search='iwiesh*' --format=count)"
+wp plugin deactivate cokama-security-headers >/dev/null
+wp plugin uninstall cokama-security-headers >/dev/null
+LEFT="$(wp option list --search='cokama_sh*' --format=count)"
 if [ "$LEFT" = "0" ]; then pass "uninstall removes options"; else fail "uninstall leftover options=$LEFT"; fi
 
 echo "   Result: $FAILS failure(s)"

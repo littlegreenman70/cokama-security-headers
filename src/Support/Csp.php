@@ -2,10 +2,10 @@
 /**
  * Build a Report-Only CSP from hosts seen on loaded resources.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * CSP helper. Hosts come from scripts, stylesheets, images, iframes, sources and fonts, not from links.

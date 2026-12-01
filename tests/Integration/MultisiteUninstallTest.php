@@ -1,18 +1,18 @@
 <?php
 /**
- * Uninstall on multisite clears every site's iwiesh_* options.
+ * Uninstall on multisite clears every site's cokama_sh_* options.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Support\Installer;
-use IWorksIE\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Installer;
+use Cokama\SecurityHeaders\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Installer::uninstall
+ * @covers \Cokama\SecurityHeaders\Support\Installer::uninstall
  */
 final class MultisiteUninstallTest extends WP_UnitTestCase {
 

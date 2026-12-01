@@ -2,10 +2,10 @@
 /**
  * Send enabled headers on the front end, admin and login.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * header() sender. HSTS is sent only over HTTPS.

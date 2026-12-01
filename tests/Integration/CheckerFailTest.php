@@ -2,18 +2,18 @@
 /**
  * A failed loopback never grades as Good, Missing, or mixed-content 0.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Support\Checker;
-use IWorksIE\SecurityHeaders\Support\Grader;
+use Cokama\SecurityHeaders\Support\Checker;
+use Cokama\SecurityHeaders\Support\Grader;
 use WP_Error;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Checker
+ * @covers \Cokama\SecurityHeaders\Support\Checker
  */
 final class CheckerFailTest extends WP_UnitTestCase {
 
@@ -45,6 +45,6 @@ final class CheckerFailTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( Grader::COULDNT_TEST, $check['ssl']['mixed']['grade'] );
 		$this->assertArrayNotHasKey( 'count', $check['ssl']['mixed'] );
-		$this->assertStringContainsString( 'couldnt_test', strtolower( \IWorksIE\SecurityHeaders\Support\Report::text( $check ) ) );
+		$this->assertStringContainsString( 'couldnt_test', strtolower( \Cokama\SecurityHeaders\Support\Report::text( $check ) ) );
 	}
 }

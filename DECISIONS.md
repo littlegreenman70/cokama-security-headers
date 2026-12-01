@@ -2,6 +2,7 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename to Cokama Security Headers 1.2.20 (`cokama-security-headers`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Prefix `iwiesh` / `IWIESH`, namespace `IWorksIE\SecurityHeaders` | Prompt 12. |
 | 2026-11-29 | Never send `preload` on HSTS | It is very hard to undo. Sanitiser strips the token if pasted. |
 | 2026-11-29 | No `.htaccess` or server config in 1.0.0 | Deactivating the plugin must stop every header it sends. |

@@ -2,19 +2,19 @@
 /**
  * Headers sent only when on, not duplicated, Turn all off, uninstall.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Support\Catalog;
-use IWorksIE\SecurityHeaders\Support\Installer;
-use IWorksIE\SecurityHeaders\Support\Sender;
-use IWorksIE\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Catalog;
+use Cokama\SecurityHeaders\Support\Installer;
+use Cokama\SecurityHeaders\Support\Sender;
+use Cokama\SecurityHeaders\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Sender
+ * @covers \Cokama\SecurityHeaders\Support\Sender
  */
 final class SendUninstallTest extends WP_UnitTestCase {
 
@@ -74,6 +74,6 @@ final class SendUninstallTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'DROP TABLE', $src );
 		$installer = (string) file_get_contents( dirname( __DIR__, 2 ) . '/src/Support/Installer.php' );
 		$this->assertStringContainsString( "'number' => 0", $installer );
-		$this->assertStringContainsString( "\$prefix = 'iwiesh_'", $installer );
+		$this->assertStringContainsString( "\$prefix = 'cokama_sh_'", $installer );
 	}
 }

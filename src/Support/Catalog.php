@@ -2,10 +2,10 @@
 /**
  * Header keys, recommended values, and what could break.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Catalog of headers this plugin can check and send.
@@ -110,15 +110,15 @@ final class Catalog {
 	 */
 	public static function label( $id ) {
 		$labels = array(
-			self::HSTS        => __( 'HTTP Strict Transport Security (HSTS)', 'iworksie-security-headers' ),
-			self::CSP         => __( 'Content-Security-Policy', 'iworksie-security-headers' ),
-			self::CSPRO       => __( 'Content-Security-Policy-Report-Only', 'iworksie-security-headers' ),
-			self::XCTO        => __( 'X-Content-Type-Options', 'iworksie-security-headers' ),
-			self::XFO         => __( 'X-Frame-Options', 'iworksie-security-headers' ),
-			self::REFERRER    => __( 'Referrer-Policy', 'iworksie-security-headers' ),
-			self::PERMISSIONS => __( 'Permissions-Policy', 'iworksie-security-headers' ),
-			self::COOP        => __( 'Cross-Origin-Opener-Policy', 'iworksie-security-headers' ),
-			self::XPWR        => __( 'Remove X-Powered-By', 'iworksie-security-headers' ),
+			self::HSTS        => __( 'HTTP Strict Transport Security (HSTS)', 'cokama-security-headers' ),
+			self::CSP         => __( 'Content-Security-Policy', 'cokama-security-headers' ),
+			self::CSPRO       => __( 'Content-Security-Policy-Report-Only', 'cokama-security-headers' ),
+			self::XCTO        => __( 'X-Content-Type-Options', 'cokama-security-headers' ),
+			self::XFO         => __( 'X-Frame-Options', 'cokama-security-headers' ),
+			self::REFERRER    => __( 'Referrer-Policy', 'cokama-security-headers' ),
+			self::PERMISSIONS => __( 'Permissions-Policy', 'cokama-security-headers' ),
+			self::COOP        => __( 'Cross-Origin-Opener-Policy', 'cokama-security-headers' ),
+			self::XPWR        => __( 'Remove X-Powered-By', 'cokama-security-headers' ),
 		);
 		return isset( $labels[ $id ] ) ? $labels[ $id ] : $id;
 	}
@@ -131,15 +131,15 @@ final class Catalog {
 	 */
 	public static function risk_line( $id ) {
 		$lines = array(
-			self::HSTS        => __( 'What this does: tells browsers to use HTTPS for a short time. What could break: visitors on HTTP bookmarks wait for the max-age to expire if you turn HTTPS off. Preload is never sent. max-age is capped at one year. Turning the header off cannot undo a value already stored in browsers.', 'iworksie-security-headers' ),
-			self::CSP         => __( 'Checked only. This plugin does not send an enforcing Content-Security-Policy, because a first guess can blank the front end. Use Report-Only first.', 'iworksie-security-headers' ),
-			self::CSPRO       => __( 'What this does: reports CSP problems without blocking anything. What could break: nothing on the page; only extra reports in the browser console.', 'iworksie-security-headers' ),
-			self::XCTO        => __( 'What this does: stops the browser guessing file types. What could break: a rare old script that relied on MIME sniffing.', 'iworksie-security-headers' ),
-			self::XFO         => __( 'What this does: stops other sites putting yours in an iframe. What could break: a page you intend to embed on another domain.', 'iworksie-security-headers' ),
-			self::REFERRER    => __( 'What this does: limits the URL sent as Referer. What could break: analytics that need the full referring path.', 'iworksie-security-headers' ),
-			self::PERMISSIONS => __( 'What this does: turns camera, microphone and geolocation off unless a page asks. What could break: a feature that needs those APIs.', 'iworksie-security-headers' ),
-			self::COOP        => __( 'What this does: isolates the browsing context. What could break: pop-ups that talk to the opener window.', 'iworksie-security-headers' ),
-			self::XPWR        => __( 'What this does: hides the PHP version from X-Powered-By where PHP allows it. Off by default.', 'iworksie-security-headers' ),
+			self::HSTS        => __( 'What this does: tells browsers to use HTTPS for a short time. What could break: visitors on HTTP bookmarks wait for the max-age to expire if you turn HTTPS off. Preload is never sent. max-age is capped at one year. Turning the header off cannot undo a value already stored in browsers.', 'cokama-security-headers' ),
+			self::CSP         => __( 'Checked only. This plugin does not send an enforcing Content-Security-Policy, because a first guess can blank the front end. Use Report-Only first.', 'cokama-security-headers' ),
+			self::CSPRO       => __( 'What this does: reports CSP problems without blocking anything. What could break: nothing on the page; only extra reports in the browser console.', 'cokama-security-headers' ),
+			self::XCTO        => __( 'What this does: stops the browser guessing file types. What could break: a rare old script that relied on MIME sniffing.', 'cokama-security-headers' ),
+			self::XFO         => __( 'What this does: stops other sites putting yours in an iframe. What could break: a page you intend to embed on another domain.', 'cokama-security-headers' ),
+			self::REFERRER    => __( 'What this does: limits the URL sent as Referer. What could break: analytics that need the full referring path.', 'cokama-security-headers' ),
+			self::PERMISSIONS => __( 'What this does: turns camera, microphone and geolocation off unless a page asks. What could break: a feature that needs those APIs.', 'cokama-security-headers' ),
+			self::COOP        => __( 'What this does: isolates the browsing context. What could break: pop-ups that talk to the opener window.', 'cokama-security-headers' ),
+			self::XPWR        => __( 'What this does: hides the PHP version from X-Powered-By where PHP allows it. Off by default.', 'cokama-security-headers' ),
 		);
 		return isset( $lines[ $id ] ) ? $lines[ $id ] : '';
 	}
@@ -195,7 +195,7 @@ final class Catalog {
 			return implode( ', ', self::allowed_coop_values() );
 		}
 		if ( self::PERMISSIONS === $id ) {
-			return __( 'items of the form feature=(...) separated by commas, for example camera=(), microphone=()', 'iworksie-security-headers' );
+			return __( 'items of the form feature=(...) separated by commas, for example camera=(), microphone=()', 'cokama-security-headers' );
 		}
 		return '';
 	}

@@ -2,17 +2,17 @@
 /**
  * Activation and uninstall. Installing changes nothing in the database except a version option.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Activation and uninstall helpers.
  */
 final class Installer {
 
-	const OPTION_VERSION = 'iwiesh_db_version';
+	const OPTION_VERSION = 'cokama_sh_db_version';
 	const VERSION        = '1.2.19';
 
 	/**
@@ -100,7 +100,7 @@ final class Installer {
 	 */
 	public static function uninstall_site() {
 		global $wpdb;
-		$prefix = 'iwiesh_';
+		$prefix = 'cokama_sh_';
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$options = $wpdb->get_col(
@@ -153,7 +153,7 @@ final class Installer {
 	 */
 	private static function uninstall_network() {
 		global $wpdb;
-		$prefix = 'iwiesh_';
+		$prefix = 'cokama_sh_';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$keys = $wpdb->get_col(
 			$wpdb->prepare(

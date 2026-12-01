@@ -2,19 +2,19 @@
 /**
  * Sender over HTTP vs HTTPS, Override, and the max-age=0 forget period.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Support\Catalog;
-use IWorksIE\SecurityHeaders\Support\Installer;
-use IWorksIE\SecurityHeaders\Support\Sender;
-use IWorksIE\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Catalog;
+use Cokama\SecurityHeaders\Support\Installer;
+use Cokama\SecurityHeaders\Support\Sender;
+use Cokama\SecurityHeaders\Support\Settings;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Sender
+ * @covers \Cokama\SecurityHeaders\Support\Sender
  */
 final class SenderHttpsTest extends WP_UnitTestCase {
 

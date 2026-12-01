@@ -2,16 +2,16 @@
 /**
  * Check and CSP-suggest AJAX handlers.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Admin;
+namespace Cokama\SecurityHeaders\Admin;
 
-use IWorksIE\SecurityHeaders\Support\Checker;
-use IWorksIE\SecurityHeaders\Support\Csp;
-use IWorksIE\SecurityHeaders\Support\Fetcher;
-use IWorksIE\SecurityHeaders\Support\Report;
-use IWorksIE\SecurityHeaders\Vendor\IWorksIE\Core\Core;
+use Cokama\SecurityHeaders\Support\Checker;
+use Cokama\SecurityHeaders\Support\Csp;
+use Cokama\SecurityHeaders\Support\Fetcher;
+use Cokama\SecurityHeaders\Support\Report;
+use Cokama\SecurityHeaders\Vendor\Cokama\Core\Core;
 
 /**
  * AJAX handlers for the check screen and the Suggest a policy button.
@@ -40,8 +40,8 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'wp_ajax_iwiesh_do_check', array( $this, 'run_check' ) );
-		add_action( 'wp_ajax_iwiesh_suggest_csp', array( $this, 'suggest_csp' ) );
+		add_action( 'wp_ajax_cokama_sh_do_check', array( $this, 'run_check' ) );
+		add_action( 'wp_ajax_cokama_sh_suggest_csp', array( $this, 'suggest_csp' ) );
 	}
 
 	/**
@@ -75,7 +75,7 @@ final class Ajax {
 				array(
 					'message' => sprintf(
 						/* translators: %s: raw HTTP error */
-						__( "Couldn't fetch the home page to suggest a policy (%s).", 'iworksie-security-headers' ),
+						__( "Couldn't fetch the home page to suggest a policy (%s).", 'cokama-security-headers' ),
 						$raw
 					),
 				)
@@ -92,10 +92,10 @@ final class Ajax {
 	 * @return void
 	 */
 	private function guard() {
-		check_ajax_referer( 'iwiesh_check', 'nonce' );
+		check_ajax_referer( 'cokama_sh_check', 'nonce' );
 		$cap = (string) $this->core->config( 'capability' );
 		if ( ! current_user_can( $cap ? $cap : 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You cannot run this tool.', 'iworksie-security-headers' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You cannot run this tool.', 'cokama-security-headers' ) ), 403 );
 		}
 	}
 }

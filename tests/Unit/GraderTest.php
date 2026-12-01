@@ -2,17 +2,17 @@
 /**
  * Header grading.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Unit;
+namespace Cokama\SecurityHeaders\Tests\Unit;
 
-use IWorksIE\SecurityHeaders\Support\Catalog;
-use IWorksIE\SecurityHeaders\Support\Grader;
+use Cokama\SecurityHeaders\Support\Catalog;
+use Cokama\SecurityHeaders\Support\Grader;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Grader
+ * @covers \Cokama\SecurityHeaders\Support\Grader
  */
 final class GraderTest extends TestCase {
 

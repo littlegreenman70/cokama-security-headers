@@ -1,12 +1,12 @@
 <?php
 /**
- * Uninstall cleanup for iWorks.ie Security Headers & SSL.
+ * Uninstall cleanup for Cokama Security Headers & SSL.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 require_once __DIR__ . '/src/Support/Installer.php';
 
-\IWorksIE\SecurityHeaders\Support\Installer::uninstall();
+\Cokama\SecurityHeaders\Support\Installer::uninstall();

@@ -1,63 +1,63 @@
-# Copyright (C) 2026 iWorks.ie
+# Copyright (C) 2026 iWorks Ireland
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iWorks.ie Security Headers & SSL 1.2.19\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-security-headers\n"
+"Project-Id-Version: Cokama Security Headers 1.2.20\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-security-headers\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T16:54:50+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:05:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: iworksie-security-headers\n"
+"X-Domain: cokama-security-headers\n"
 
 #. Plugin Name of the plugin
-#: iworksie-security-headers.php
-msgid "iWorks.ie Security Headers & SSL"
+#: cokama-security-headers.php
+msgid "Cokama Security Headers"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: iworksie-security-headers.php
+#: cokama-security-headers.php
 msgid "https://iworks.ie/wp-tools/security-headers/"
 msgstr ""
 
 #. Description of the plugin
-#: iworksie-security-headers.php
+#: cokama-security-headers.php
 #: src/Plugin.php:79
 msgid "Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress."
 msgstr ""
 
 #. Author of the plugin
-#: iworksie-security-headers.php
-msgid "iWorks.ie"
+#: cokama-security-headers.php
+msgid "iWorks Ireland"
 msgstr ""
 
 #. Author URI of the plugin
-#: iworksie-security-headers.php
+#: cokama-security-headers.php
 msgid "https://iworks.ie/"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version
-#: iworksie-security-headers.php:47
+#: cokama-security-headers.php:47
 #, php-format
-msgid "iWorks.ie Security Headers & SSL requires PHP %1$s or higher. This site is running PHP %2$s."
+msgid "Cokama Security Headers & SSL requires PHP %1$s or higher. This site is running PHP %2$s."
 msgstr ""
 
 #. translators: 1: required WordPress version, 2: current WordPress version
-#: iworksie-security-headers.php:60
+#: cokama-security-headers.php:60
 #, php-format
-msgid "iWorks.ie Security Headers & SSL requires WordPress %1$s or higher. This site is running WordPress %2$s."
+msgid "Cokama Security Headers & SSL requires WordPress %1$s or higher. This site is running WordPress %2$s."
 msgstr ""
 
-#: iworksie-security-headers.php:71
-msgid "iWorks.ie Security Headers & SSL is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
+#: cokama-security-headers.php:71
+msgid "Cokama Security Headers & SSL is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie."
 msgstr ""
 
-#: iworksie-security-headers.php:101
-msgid "iWorks.ie Security Headers & SSL could not load its shared tools library."
+#: cokama-security-headers.php:101
+msgid "Cokama Security Headers & SSL could not load its shared tools library."
 msgstr ""
 
 #. translators: %s: raw HTTP error
@@ -176,7 +176,7 @@ msgid "Installing this plugin changes nothing. Each header is switched on by you
 msgstr ""
 
 #: src/Plugin.php:83
-msgid "Want your headers and SSL set up properly and kept that way? iWorks can do it on a yearly plan →"
+msgid "Want your headers and SSL set up properly and kept that way? iWorks Ireland can do it on a yearly plan →"
 msgstr ""
 
 #: src/Plugin.php:90

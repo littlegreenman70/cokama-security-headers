@@ -2,17 +2,17 @@
 /**
  * HSTS sanitiser rebuilds from parsed directives only.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Unit;
+namespace Cokama\SecurityHeaders\Tests\Unit;
 
-use IWorksIE\SecurityHeaders\Support\Catalog;
-use IWorksIE\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Catalog;
+use Cokama\SecurityHeaders\Support\Settings;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Settings::sanitize_hsts
+ * @covers \Cokama\SecurityHeaders\Support\Settings::sanitize_hsts
  */
 final class HstsSanitizeTest extends TestCase {
 

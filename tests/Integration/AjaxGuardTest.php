@@ -2,18 +2,18 @@
 /**
  * Ajax::run_check() refuses a bad nonce and a user without manage_options.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Admin\Ajax;
-use IWorksIE\SecurityHeaders\Plugin;
+use Cokama\SecurityHeaders\Admin\Ajax;
+use Cokama\SecurityHeaders\Plugin;
 use WPDieException;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Admin\Ajax::run_check
+ * @covers \Cokama\SecurityHeaders\Admin\Ajax::run_check
  */
 final class AjaxGuardTest extends WP_UnitTestCase {
 
@@ -61,7 +61,7 @@ final class AjaxGuardTest extends WP_UnitTestCase {
 	 */
 	public function test_run_check_without_capability_is_refused() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
-		$nonce                = wp_create_nonce( 'iwiesh_check' );
+		$nonce                = wp_create_nonce( 'cokama_sh_check' );
 		$_REQUEST['nonce']    = $nonce;
 		$_POST['nonce']       = $nonce;
 		$_REQUEST['_wpnonce'] = $nonce;

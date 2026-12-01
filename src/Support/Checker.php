@@ -2,10 +2,10 @@
 /**
  * Run the header and SSL checks against this site's own URLs.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Check orchestrator. A failed fetch never grades as Good or Missing.
@@ -98,7 +98,7 @@ final class Checker {
 		$got['redirects_to_login'] = true;
 		$got['headers']            = array();
 		$got['body']               = '';
-		$got['error']              = __( 'Redirects to login (not tested)', 'iworksie-security-headers' );
+		$got['error']              = __( 'Redirects to login (not tested)', 'cokama-security-headers' );
 		return $got;
 	}
 
@@ -138,7 +138,7 @@ final class Checker {
 				$csp = isset( $headers['content-security-policy'] ) ? $headers['content-security-policy'] : '';
 				if ( Grader::csp_has_frame_ancestors( $csp ) ) {
 					$g['grade'] = Grader::GOOD;
-					$g['why']   = __( 'X-Frame-Options is missing, but CSP frame-ancestors covers clickjacking.', 'iworksie-security-headers' );
+					$g['why']   = __( 'X-Frame-Options is missing, but CSP frame-ancestors covers clickjacking.', 'cokama-security-headers' );
 				}
 			}
 			$row['contexts'][ $ctx ] = array(
@@ -184,7 +184,7 @@ final class Checker {
 		}
 		$cert     = $host ? Ssl::inspect( $host ) : array(
 			'ok'    => false,
-			'error' => __( 'The site host could not be read.', 'iworksie-security-headers' ),
+			'error' => __( 'The site host could not be read.', 'cokama-security-headers' ),
 			'grade' => Grader::COULDNT_TEST,
 		);
 		$home_got = isset( $fetched['home'] ) ? $fetched['home'] : array();
@@ -230,15 +230,15 @@ final class Checker {
 	 */
 	private static function fetch_error_text( $got ) {
 		if ( ! empty( $got['redirects_to_login'] ) ) {
-			return __( 'Redirects to login (not tested)', 'iworksie-security-headers' );
+			return __( 'Redirects to login (not tested)', 'cokama-security-headers' );
 		}
 		$raw = isset( $got['error'] ) ? trim( (string) $got['error'] ) : '';
 		if ( '' === $raw ) {
-			return __( "Couldn't test this URL. WordPress could not fetch it.", 'iworksie-security-headers' );
+			return __( "Couldn't test this URL. WordPress could not fetch it.", 'cokama-security-headers' );
 		}
 		return sprintf(
 			/* translators: %s: raw HTTP error */
-			__( "Couldn't test this URL. WordPress could not fetch it (%s).", 'iworksie-security-headers' ),
+			__( "Couldn't test this URL. WordPress could not fetch it (%s).", 'cokama-security-headers' ),
 			$raw
 		);
 	}

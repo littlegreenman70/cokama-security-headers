@@ -1,15 +1,15 @@
-.iwiesh-preview {
+.cokama-sh-preview {
 	background: #fff;
 	border: 1px solid #c3c4c7;
 	padding: 1rem;
 	max-width: 48rem;
 	overflow: auto;
 }
-#iwiesh-report {
+#cokama-sh-report {
 	width: 100%;
 	max-width: 48rem;
 	font-family: monospace;
 }
-#iwiesh-error {
+#cokama-sh-error {
 	margin: 1rem 0;
 }

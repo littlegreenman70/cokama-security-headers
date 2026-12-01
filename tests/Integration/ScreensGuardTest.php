@@ -2,18 +2,18 @@
 /**
  * Screens::save() and turn_off() refuse a bad nonce and a user without manage_options.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Admin\Screens;
-use IWorksIE\SecurityHeaders\Plugin;
+use Cokama\SecurityHeaders\Admin\Screens;
+use Cokama\SecurityHeaders\Plugin;
 use WPDieException;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Admin\Screens
+ * @covers \Cokama\SecurityHeaders\Admin\Screens
  */
 final class ScreensGuardTest extends WP_UnitTestCase {
 
@@ -50,7 +50,7 @@ final class ScreensGuardTest extends WP_UnitTestCase {
 	 */
 	public function test_save_without_capability_is_refused() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
-		$_REQUEST['_wpnonce'] = wp_create_nonce( 'iwiesh_save' );
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'cokama_sh_save' );
 		$_POST['_wpnonce']    = $_REQUEST['_wpnonce'];
 		$this->expectException( WPDieException::class );
 		$this->screens()->save();
@@ -76,7 +76,7 @@ final class ScreensGuardTest extends WP_UnitTestCase {
 	 */
 	public function test_turn_off_without_capability_is_refused() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
-		$_REQUEST['_wpnonce'] = wp_create_nonce( 'iwiesh_turn_off' );
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'cokama_sh_turn_off' );
 		$_POST['_wpnonce']    = $_REQUEST['_wpnonce'];
 		$this->expectException( WPDieException::class );
 		$this->screens()->turn_off();

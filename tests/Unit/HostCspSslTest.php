@@ -2,21 +2,21 @@
 /**
  * www-twin, CSP builder, HTTPS redirect and mixed-content helpers.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Unit;
+namespace Cokama\SecurityHeaders\Tests\Unit;
 
-use IWorksIE\SecurityHeaders\Support\Csp;
-use IWorksIE\SecurityHeaders\Support\Host;
-use IWorksIE\SecurityHeaders\Support\Settings;
-use IWorksIE\SecurityHeaders\Support\Ssl;
+use Cokama\SecurityHeaders\Support\Csp;
+use Cokama\SecurityHeaders\Support\Host;
+use Cokama\SecurityHeaders\Support\Settings;
+use Cokama\SecurityHeaders\Support\Ssl;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Host
- * @covers \IWorksIE\SecurityHeaders\Support\Csp
- * @covers \IWorksIE\SecurityHeaders\Support\Ssl
+ * @covers \Cokama\SecurityHeaders\Support\Host
+ * @covers \Cokama\SecurityHeaders\Support\Csp
+ * @covers \Cokama\SecurityHeaders\Support\Ssl
  */
 final class HostCspSslTest extends TestCase {
 

@@ -2,19 +2,19 @@
 /**
  * Header toggles. All off by default (installing changes nothing).
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Settings option, HSTS sanitiser, and per-header value checks.
  */
 final class Settings {
 
-	const OPTION       = 'iwiesh_settings';
-	const UNDO         = 'iwiesh_undo';
-	const FORGET_UNTIL = 'iwiesh_hsts_forget_until';
+	const OPTION       = 'cokama_sh_settings';
+	const UNDO         = 'cokama_sh_undo';
+	const FORGET_UNTIL = 'cokama_sh_hsts_forget_until';
 
 	/**
 	 * Validation errors from the last sanitize() call.
@@ -299,7 +299,7 @@ final class Settings {
 	 * @return string
 	 */
 	public static function hsts_warning_text() {
-		return __( 'Browsers will keep forcing HTTPS for this max-age even after the plugin is turned off. includeSubDomains applies that to every subdomain. Deactivating this plugin cannot undo a value already stored in a browser.', 'iworksie-security-headers' );
+		return __( 'Browsers will keep forcing HTTPS for this max-age even after the plugin is turned off. includeSubDomains applies that to every subdomain. Deactivating this plugin cannot undo a value already stored in a browser.', 'cokama-security-headers' );
 	}
 
 	/**
@@ -449,7 +449,7 @@ final class Settings {
 			'value' => $value,
 			'error' => sprintf(
 				/* translators: 1: header name, 2: allowed values */
-				__( '%1$s was not saved. Allowed values: %2$s. The previous value was kept.', 'iworksie-security-headers' ),
+				__( '%1$s was not saved. Allowed values: %2$s. The previous value was kept.', 'cokama-security-headers' ),
 				Catalog::http_name( $id ),
 				$help
 			),

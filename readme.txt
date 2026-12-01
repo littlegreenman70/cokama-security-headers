@@ -1,10 +1,10 @@
-=== iWorks.ie Security Headers & SSL ===
+=== Cokama Security Headers ===
 Contributors: littlegreenman
 Tags: security, headers, hsts, csp, ssl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Checks HTTP security headers and HTTPS, and can send the missing ones. Installin
 
 == Description ==
 
-iWorks.ie Security Headers & SSL checks the HTTP security headers on your home page, login page and admin, explains each in plain English, and can send the missing ones from WordPress.
+Cokama Security Headers & SSL checks the HTTP security headers on your home page, login page and admin, explains each in plain English, and can send the missing ones from WordPress.
 
 **Nothing locked, no Pro version.** The full checker is in this plugin.
 
@@ -26,13 +26,13 @@ Installing it changes nothing. Each header is switched on by you. HSTS starts at
 
 If a check cannot run (loopback blocked, OpenSSL missing, timeout, or a certificate WordPress cannot verify), it shows Couldn't test with the reason. That is never shown as a pass. A failed fetch never grades as Good, Missing, or mixed-content 0.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
 
 == Installation ==
 
-1. Upload the `iworksie-security-headers` folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New.
+1. Upload the `cokama-security-headers` folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New.
 2. Activate the plugin.
-3. Open **iWorks Tools → Security Headers**, run the check, then switch on only the headers you want.
+3. Open **Cokama Tools → Security Headers**, run the check, then switch on only the headers you want.
 
 == Frequently Asked Questions ==
 
@@ -66,8 +66,11 @@ Yes. There is no paid upgrade inside this plugin.
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama Security Headers. Improved file path handling and output escaping.
+
 = 1.2.19 =
-* Version aligned with the rest of the iWorks.ie suite. No functional changes.
+* Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 * Rebuild HSTS from parsed directives only, drop preload, and cap max-age at one year.
@@ -81,8 +84,11 @@ Yes. There is no paid upgrade inside this plugin.
 
 == Upgrade Notice ==
 
+= 1.2.20 =
+Renamed to Cokama Security Headers. Improved file path handling and output escaping.
+
 = 1.2.19 =
-Version aligned with the rest of the iWorks.ie suite. No functional changes.
+Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 Safer HSTS handling and honest grades when a check cannot run.

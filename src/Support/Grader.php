@@ -2,10 +2,10 @@
 /**
  * Grade observed header values without talking to the network.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Pure grading. Grades are good, needs_attention, missing, and couldnt_test.
@@ -38,12 +38,12 @@ final class Grader {
 		}
 		if ( Catalog::XCTO === $id ) {
 			if ( '' === $value ) {
-				return self::result( self::MISSING, __( 'The browser can still guess file types.', 'iworksie-security-headers' ) );
+				return self::result( self::MISSING, __( 'The browser can still guess file types.', 'cokama-security-headers' ) );
 			}
 			if ( 0 === strcasecmp( $value, 'nosniff' ) ) {
-				return self::result( self::GOOD, __( 'nosniff stops MIME sniffing.', 'iworksie-security-headers' ) );
+				return self::result( self::GOOD, __( 'nosniff stops MIME sniffing.', 'cokama-security-headers' ) );
 			}
-			return self::result( self::NEEDS_ATTENTION, __( 'This is not nosniff.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'This is not nosniff.', 'cokama-security-headers' ) );
 		}
 		if ( Catalog::XFO === $id ) {
 			return self::grade_xfo( $value );
@@ -53,21 +53,21 @@ final class Grader {
 		}
 		if ( Catalog::PERMISSIONS === $id ) {
 			if ( '' === $value ) {
-				return self::result( self::MISSING, __( 'The browser can still use camera, microphone and location unless you say otherwise.', 'iworksie-security-headers' ) );
+				return self::result( self::MISSING, __( 'The browser can still use camera, microphone and location unless you say otherwise.', 'cokama-security-headers' ) );
 			}
-			return self::result( self::GOOD, __( 'A Permissions-Policy is present.', 'iworksie-security-headers' ) );
+			return self::result( self::GOOD, __( 'A Permissions-Policy is present.', 'cokama-security-headers' ) );
 		}
 		if ( Catalog::COOP === $id ) {
 			if ( '' === $value ) {
-				return self::result( self::MISSING, __( 'The page is not isolated from other windows.', 'iworksie-security-headers' ) );
+				return self::result( self::MISSING, __( 'The page is not isolated from other windows.', 'cokama-security-headers' ) );
 			}
 			$lower = strtolower( $value );
 			if ( 'same-origin' === $lower || 'same-origin-allow-popups' === $lower ) {
-				return self::result( self::GOOD, __( 'Cross-Origin-Opener-Policy isolates the window.', 'iworksie-security-headers' ) );
+				return self::result( self::GOOD, __( 'Cross-Origin-Opener-Policy isolates the window.', 'cokama-security-headers' ) );
 			}
-			return self::result( self::NEEDS_ATTENTION, __( 'This COOP value is unusual. Check it.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'This COOP value is unusual. Check it.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::COULDNT_TEST, __( 'This header is not graded.', 'iworksie-security-headers' ) );
+		return self::result( self::COULDNT_TEST, __( 'This header is not graded.', 'cokama-security-headers' ) );
 	}
 
 	/**
@@ -80,12 +80,12 @@ final class Grader {
 	public static function grade_leak( $name, $value ) {
 		$value = trim( (string) $value );
 		if ( '' === $value ) {
-			return self::result( self::GOOD, __( 'The header is not sent.', 'iworksie-security-headers' ) );
+			return self::result( self::GOOD, __( 'The header is not sent.', 'cokama-security-headers' ) );
 		}
 		if ( preg_match( '/\d/', $value ) ) {
-			return self::result( self::NEEDS_ATTENTION, __( 'A version string is visible. That helps attackers pick an exploit.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'A version string is visible. That helps attackers pick an exploit.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::NEEDS_ATTENTION, __( 'The header is present. Hiding it is safer.', 'iworksie-security-headers' ) );
+		return self::result( self::NEEDS_ATTENTION, __( 'The header is present. Hiding it is safer.', 'cokama-security-headers' ) );
 	}
 
 	/**
@@ -107,22 +107,22 @@ final class Grader {
 	 */
 	private static function grade_hsts( $value, $https ) {
 		if ( ! $https ) {
-			return self::result( self::COULDNT_TEST, __( 'HSTS only applies on HTTPS. Serve the site over HTTPS first.', 'iworksie-security-headers' ) );
+			return self::result( self::COULDNT_TEST, __( 'HSTS only applies on HTTPS. Serve the site over HTTPS first.', 'cokama-security-headers' ) );
 		}
 		if ( '' === $value ) {
-			return self::result( self::MISSING, __( 'Browsers are not told to stick to HTTPS.', 'iworksie-security-headers' ) );
+			return self::result( self::MISSING, __( 'Browsers are not told to stick to HTTPS.', 'cokama-security-headers' ) );
 		}
 		if ( preg_match( '/preload/i', $value ) ) {
-			return self::result( self::NEEDS_ATTENTION, __( 'preload is set. Removing it from the HSTS preload list is slow and difficult. This plugin will not add preload.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'preload is set. Removing it from the HSTS preload list is slow and difficult. This plugin will not add preload.', 'cokama-security-headers' ) );
 		}
 		$max = 0;
 		if ( preg_match( '/max-age\s*=\s*(\d+)/i', $value, $m ) ) {
 			$max = (int) $m[1];
 		}
 		if ( $max < 300 ) {
-			return self::result( self::NEEDS_ATTENTION, __( 'max-age is under 300 seconds, so HSTS barely lasts.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'max-age is under 300 seconds, so HSTS barely lasts.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::GOOD, __( 'HSTS is on with a max-age of at least 5 minutes.', 'iworksie-security-headers' ) );
+		return self::result( self::GOOD, __( 'HSTS is on with a max-age of at least 5 minutes.', 'cokama-security-headers' ) );
 	}
 
 	/**
@@ -133,12 +133,12 @@ final class Grader {
 	 */
 	private static function grade_csp( $value ) {
 		if ( '' === $value ) {
-			return self::result( self::MISSING, __( 'No Content-Security-Policy is set.', 'iworksie-security-headers' ) );
+			return self::result( self::MISSING, __( 'No Content-Security-Policy is set.', 'cokama-security-headers' ) );
 		}
 		if ( preg_match( '/unsafe-inline|unsafe-eval/i', $value ) && ! preg_match( '/default-src|script-src|frame-ancestors/i', $value ) ) {
-			return self::result( self::NEEDS_ATTENTION, __( 'The policy is present but very loose.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'The policy is present but very loose.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::GOOD, __( 'A Content-Security-Policy is present.', 'iworksie-security-headers' ) );
+		return self::result( self::GOOD, __( 'A Content-Security-Policy is present.', 'cokama-security-headers' ) );
 	}
 
 	/**
@@ -149,13 +149,13 @@ final class Grader {
 	 */
 	private static function grade_xfo( $value ) {
 		if ( '' === $value ) {
-			return self::result( self::MISSING, __( 'Other sites can put this page in an iframe unless CSP frame-ancestors is set.', 'iworksie-security-headers' ) );
+			return self::result( self::MISSING, __( 'Other sites can put this page in an iframe unless CSP frame-ancestors is set.', 'cokama-security-headers' ) );
 		}
 		$upper = strtoupper( $value );
 		if ( 'SAMEORIGIN' === $upper || 'DENY' === $upper ) {
-			return self::result( self::GOOD, __( 'Clickjacking is restricted.', 'iworksie-security-headers' ) );
+			return self::result( self::GOOD, __( 'Clickjacking is restricted.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::NEEDS_ATTENTION, __( 'ALLOW-FROM is obsolete in modern browsers.', 'iworksie-security-headers' ) );
+		return self::result( self::NEEDS_ATTENTION, __( 'ALLOW-FROM is obsolete in modern browsers.', 'cokama-security-headers' ) );
 	}
 
 	/**
@@ -166,7 +166,7 @@ final class Grader {
 	 */
 	private static function grade_referrer( $value ) {
 		if ( '' === $value ) {
-			return self::result( self::MISSING, __( 'The full URL may be sent as Referer.', 'iworksie-security-headers' ) );
+			return self::result( self::MISSING, __( 'The full URL may be sent as Referer.', 'cokama-security-headers' ) );
 		}
 		$good = array(
 			'no-referrer',
@@ -177,12 +177,12 @@ final class Grader {
 			'origin-when-cross-origin',
 		);
 		if ( in_array( strtolower( $value ), $good, true ) ) {
-			return self::result( self::GOOD, __( 'A sensible Referrer-Policy is set.', 'iworksie-security-headers' ) );
+			return self::result( self::GOOD, __( 'A sensible Referrer-Policy is set.', 'cokama-security-headers' ) );
 		}
 		if ( 0 === strcasecmp( $value, 'unsafe-url' ) ) {
-			return self::result( self::NEEDS_ATTENTION, __( 'unsafe-url sends the full URL everywhere.', 'iworksie-security-headers' ) );
+			return self::result( self::NEEDS_ATTENTION, __( 'unsafe-url sends the full URL everywhere.', 'cokama-security-headers' ) );
 		}
-		return self::result( self::NEEDS_ATTENTION, __( 'Check this Referrer-Policy value.', 'iworksie-security-headers' ) );
+		return self::result( self::NEEDS_ATTENTION, __( 'Check this Referrer-Policy value.', 'cokama-security-headers' ) );
 	}
 
 	/**

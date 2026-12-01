@@ -2,10 +2,10 @@
 /**
  * Certificate and mixed-content checks. Couldn't test when OpenSSL is missing.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * TLS certificate via stream_socket_client, with a verified handshake first.
@@ -26,7 +26,7 @@ final class Ssl {
 		if ( ! function_exists( 'stream_socket_client' ) || ! function_exists( 'openssl_x509_parse' ) ) {
 			return array(
 				'ok'    => false,
-				'error' => __( 'OpenSSL is not available, so the certificate could not be tested.', 'iworksie-security-headers' ),
+				'error' => __( 'OpenSSL is not available, so the certificate could not be tested.', 'cokama-security-headers' ),
 				'grade' => Grader::COULDNT_TEST,
 			);
 		}
@@ -42,7 +42,7 @@ final class Ssl {
 			}
 			return array(
 				'ok'    => false,
-				'error' => $err ? $err : __( 'Could not open a TLS connection.', 'iworksie-security-headers' ),
+				'error' => $err ? $err : __( 'Could not open a TLS connection.', 'cokama-security-headers' ),
 				'grade' => Grader::COULDNT_TEST,
 			);
 		}
@@ -52,7 +52,7 @@ final class Ssl {
 	/**
 	 * Open a TLS socket and capture the peer certificate.
 	 *
-	 * Tests may short-circuit this with the iwiesh_ssl_handshake filter.
+	 * Tests may short-circuit this with the cokama_sh_ssl_handshake filter.
 	 *
 	 * @param string $host   Host.
 	 * @param int    $port   Port.
@@ -60,7 +60,7 @@ final class Ssl {
 	 * @return array{ok:bool,cert:mixed,error:string}
 	 */
 	public static function handshake( $host, $port, $verify ) {
-		$filtered = apply_filters( 'iwiesh_ssl_handshake', null, $host, (int) $port, (bool) $verify );
+		$filtered = apply_filters( 'cokama_sh_ssl_handshake', null, $host, (int) $port, (bool) $verify );
 		if ( is_array( $filtered ) ) {
 			return $filtered;
 		}
@@ -98,7 +98,7 @@ final class Ssl {
 				'cert'  => null,
 				'error' => sprintf(
 					/* translators: 1: host, 2: error */
-					__( 'Could not open a TLS connection to %1$s: %2$s', 'iworksie-security-headers' ),
+					__( 'Could not open a TLS connection to %1$s: %2$s', 'cokama-security-headers' ),
 					$host,
 					$errstr ? $errstr : (string) $errno
 				),
@@ -111,7 +111,7 @@ final class Ssl {
 			return array(
 				'ok'    => false,
 				'cert'  => null,
-				'error' => __( 'The TLS handshake did not return a certificate.', 'iworksie-security-headers' ),
+				'error' => __( 'The TLS handshake did not return a certificate.', 'cokama-security-headers' ),
 			);
 		}
 		return array(
@@ -135,7 +135,7 @@ final class Ssl {
 		if ( '' !== $home_url && 0 !== strpos( $home_url, 'https://' ) ) {
 			return array(
 				'grade'   => Grader::COULDNT_TEST,
-				'why'     => __( "Site isn't on HTTPS", 'iworksie-security-headers' ),
+				'why'     => __( "Site isn't on HTTPS", 'cokama-security-headers' ),
 				'samples' => array(),
 			);
 		}
@@ -175,8 +175,8 @@ final class Ssl {
 		}
 		$grade = $count > 0 ? Grader::NEEDS_ATTENTION : Grader::GOOD;
 		$why   = $count > 0
-			? __( 'The home page loads resources over HTTP.', 'iworksie-security-headers' )
-			: __( 'No mixed content found on the home page.', 'iworksie-security-headers' );
+			? __( 'The home page loads resources over HTTP.', 'cokama-security-headers' )
+			: __( 'No mixed content found on the home page.', 'cokama-security-headers' );
 		return array(
 			'grade'   => $grade,
 			'why'     => $why,
@@ -227,7 +227,7 @@ final class Ssl {
 		if ( ! is_array( $parsed ) ) {
 			return array(
 				'ok'    => false,
-				'error' => __( 'The certificate could not be parsed.', 'iworksie-security-headers' ),
+				'error' => __( 'The certificate could not be parsed.', 'cokama-security-headers' ),
 				'grade' => Grader::COULDNT_TEST,
 			);
 		}
@@ -251,19 +251,19 @@ final class Ssl {
 			}
 		}
 		$grade = Grader::GOOD;
-		$why   = __( 'The certificate is valid for this host and its www twin.', 'iworksie-security-headers' );
+		$why   = __( 'The certificate is valid for this host and its www twin.', 'cokama-security-headers' );
 		if ( ! $trusted ) {
 			$grade = Grader::NEEDS_ATTENTION;
-			$why   = __( 'Not trusted by browsers (self-signed or unknown issuer)', 'iworksie-security-headers' );
+			$why   = __( 'Not trusted by browsers (self-signed or unknown issuer)', 'cokama-security-headers' );
 		} elseif ( $days < 0 ) {
 			$grade = Grader::NEEDS_ATTENTION;
-			$why   = __( 'The certificate has expired.', 'iworksie-security-headers' );
+			$why   = __( 'The certificate has expired.', 'cokama-security-headers' );
 		} elseif ( $days < 21 ) {
 			$grade = Grader::NEEDS_ATTENTION;
-			$why   = __( 'The certificate expires in under three weeks.', 'iworksie-security-headers' );
+			$why   = __( 'The certificate expires in under three weeks.', 'cokama-security-headers' );
 		} elseif ( ! $matches ) {
 			$grade = Grader::NEEDS_ATTENTION;
-			$why   = __( 'The certificate does not list this host and its www twin.', 'iworksie-security-headers' );
+			$why   = __( 'The certificate does not list this host and its www twin.', 'cokama-security-headers' );
 		}
 		return array(
 			'ok'         => true,

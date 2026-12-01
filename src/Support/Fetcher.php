@@ -2,10 +2,10 @@
 /**
  * Fetch the site's own URLs for header checks. Loopback may fail.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Support;
+namespace Cokama\SecurityHeaders\Support;
 
 /**
  * Remote get wrapper with TLS verification on.
@@ -26,7 +26,7 @@ final class Fetcher {
 				'timeout'     => 8,
 				'redirection' => max( 0, (int) $redirection ),
 				'sslverify'   => true,
-				'user-agent'  => 'iWorks.ie Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
+				'user-agent'  => 'Cokama Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
 			)
 		);
 		if ( is_wp_error( $response ) ) {
@@ -60,7 +60,7 @@ final class Fetcher {
 				'timeout'     => 8,
 				'redirection' => 0,
 				'sslverify'   => true,
-				'user-agent'  => 'iWorks.ie Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
+				'user-agent'  => 'Cokama Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
 			)
 		);
 		if ( is_wp_error( $response ) ) {

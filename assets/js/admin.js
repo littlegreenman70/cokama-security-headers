@@ -1,14 +1,14 @@
 (function ($) {
 	'use strict';
 
-	var cfg = window.iwieshAdmin || {};
+	var cfg = window.cokama_shAdmin || {};
 
 	function str(key) {
 		return (cfg.strings && cfg.strings[key]) || '';
 	}
 
 	function showError(message) {
-		var el = document.getElementById('iwiesh-error');
+		var el = document.getElementById('cokama-sh-error');
 		if (!el) {
 			return;
 		}
@@ -21,7 +21,7 @@
 	}
 
 	function hideError() {
-		var el = document.getElementById('iwiesh-error');
+		var el = document.getElementById('cokama-sh-error');
 		if (!el) {
 			return;
 		}
@@ -76,7 +76,7 @@
 	}
 
 	function renderCheck(check) {
-		var box = document.getElementById('iwiesh-results');
+		var box = document.getElementById('cokama-sh-results');
 		if (!box) {
 			return;
 		}
@@ -136,13 +136,13 @@
 	}
 
 	$(function () {
-		$('#iwiesh-run').on('click', function () {
+		$('#cokama-sh-run').on('click', function () {
 			hideError();
 			$.ajax({
 				url: cfg.ajaxUrl,
 				method: 'POST',
 				timeout: 30000,
-				data: { action: 'iwiesh_do_check', nonce: cfg.nonce }
+				data: { action: 'cokama_sh_do_check', nonce: cfg.nonce }
 			})
 				.done(function (res) {
 					if (!res || !res.success) {
@@ -150,8 +150,8 @@
 						return;
 					}
 					renderCheck(res.data.check || {});
-					var ta = document.getElementById('iwiesh-report');
-					var copy = document.getElementById('iwiesh-copy');
+					var ta = document.getElementById('cokama-sh-report');
+					var copy = document.getElementById('cokama-sh-copy');
 					if (ta) {
 						ta.value = res.data.report || '';
 						ta.hidden = false;
@@ -165,8 +165,8 @@
 				});
 		});
 
-		$('#iwiesh-copy').on('click', function () {
-			var ta = document.getElementById('iwiesh-report');
+		$('#cokama-sh-copy').on('click', function () {
+			var ta = document.getElementById('cokama-sh-report');
 			if (!ta) {
 				return;
 			}
@@ -178,20 +178,20 @@
 			}
 		});
 
-		$('#iwiesh-suggest-csp').on('click', function () {
+		$('#cokama-sh-suggest-csp').on('click', function () {
 			hideError();
 			$.ajax({
 				url: cfg.ajaxUrl,
 				method: 'POST',
 				timeout: 30000,
-				data: { action: 'iwiesh_suggest_csp', nonce: cfg.nonce }
+				data: { action: 'cokama_sh_suggest_csp', nonce: cfg.nonce }
 			})
 				.done(function (res) {
 					if (!res || !res.success || !res.data || !res.data.policy) {
 						showError((res && res.data && res.data.message) || str('suggestFailed'));
 						return;
 					}
-					var input = $('#iwiesh-set-form input[data-header="Content-Security-Policy-Report-Only"]');
+					var input = $('#cokama-sh-set-form input[data-header="Content-Security-Policy-Report-Only"]');
 					input.val(res.data.policy).trigger('input');
 				})
 				.fail(function (jqXHR, textStatus) {
@@ -199,9 +199,9 @@
 				});
 		});
 
-		$('#iwiesh-set-form').on('change input', 'input', function () {
+		$('#cokama-sh-set-form').on('change input', 'input', function () {
 			var lines = [];
-			$('#iwiesh-set-form tbody tr').each(function () {
+			$('#cokama-sh-set-form tbody tr').each(function () {
 				var on = $(this).find('td:first input[type="checkbox"]').first().is(':checked');
 				if (!on) {
 					return;
@@ -210,7 +210,7 @@
 				var http = field.attr('data-header') || $(this).find('strong').text();
 				lines.push(http + ': ' + field.val());
 			});
-			var pre = document.getElementById('iwiesh-preview');
+			var pre = document.getElementById('cokama-sh-preview');
 			if (pre) {
 				pre.textContent = lines.length ? lines.join('\n') : str('none');
 			}

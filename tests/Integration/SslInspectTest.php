@@ -2,17 +2,17 @@
 /**
  * Certificate inspect: trusted handshake vs self-signed fallback.
  *
- * @package IWorksIE\SecurityHeaders
+ * @package Cokama\SecurityHeaders
  */
 
-namespace IWorksIE\SecurityHeaders\Tests\Integration;
+namespace Cokama\SecurityHeaders\Tests\Integration;
 
-use IWorksIE\SecurityHeaders\Support\Grader;
-use IWorksIE\SecurityHeaders\Support\Ssl;
+use Cokama\SecurityHeaders\Support\Grader;
+use Cokama\SecurityHeaders\Support\Ssl;
 use WP_UnitTestCase;
 
 /**
- * @covers \IWorksIE\SecurityHeaders\Support\Ssl::inspect
+ * @covers \Cokama\SecurityHeaders\Support\Ssl::inspect
  */
 final class SslInspectTest extends WP_UnitTestCase {
 
@@ -56,7 +56,7 @@ final class SslInspectTest extends WP_UnitTestCase {
 		}
 		$cert = $this->cert;
 		add_filter(
-			'iwiesh_ssl_handshake',
+			'cokama_sh_ssl_handshake',
 			static function ( $pre, $host, $port, $verify ) use ( $cert ) {
 				if ( $verify ) {
 					return array(
@@ -90,7 +90,7 @@ final class SslInspectTest extends WP_UnitTestCase {
 		}
 		$cert = $this->cert;
 		add_filter(
-			'iwiesh_ssl_handshake',
+			'cokama_sh_ssl_handshake',
 			static function ( $pre, $host, $port, $verify ) use ( $cert ) {
 				if ( $verify ) {
 					return array(
