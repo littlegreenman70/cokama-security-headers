@@ -13,7 +13,7 @@ namespace Cokama\SecurityHeaders\Support;
 final class Installer {
 
 	const OPTION_VERSION = 'cokama_sh_db_version';
-	const VERSION        = '1.2.19';
+	const VERSION        = '1.2.20';
 
 	/**
 	 * Run install for one site, or every site on a network activate.
