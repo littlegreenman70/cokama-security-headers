@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama Security Headers
- * Plugin URI:        https://iworks.ie/wp-tools/security-headers/
+ * Plugin URI:        https://cokama.com/tools/security-headers/
  * Description:       Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-security-headers
@@ -68,7 +68,7 @@ if ( isset( $wp_version ) && version_compare( $wp_version, COKAMA_SH_MIN_WP, '<'
 $cokama_sh_prefixed = COKAMA_SH_PATH . 'vendor-prefixed/autoload.php';
 if ( ! is_readable( $cokama_sh_prefixed ) ) {
 	cokama_sh_requirements_notice(
-		__( 'Cokama Security Headers & SSL is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie.', 'cokama-security-headers' )
+		__( 'Cokama Security Headers & SSL is missing its vendor-prefixed library. Run composer install, or install the release zip from cokama.com.', 'cokama-security-headers' )
 	);
 	return;
 }

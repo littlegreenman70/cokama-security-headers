@@ -26,7 +26,7 @@ Installing it changes nothing. Each header is switched on by you. HSTS starts at
 
 If a check cannot run (loopback blocked, OpenSSL missing, timeout, or a certificate WordPress cannot verify), it shows Couldn't test with the reason. That is never shown as a pass. A failed fetch never grades as Good, Missing, or mixed-content 0.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/
 
 == Installation ==
 
@@ -68,6 +68,7 @@ Yes. There is no paid upgrade inside this plugin.
 
 = 1.2.20 =
 * Renamed to Cokama Security Headers. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
 * Version aligned with the rest of the Cokama suite. No functional changes.
@@ -85,7 +86,7 @@ Yes. There is no paid upgrade inside this plugin.
 == Upgrade Notice ==
 
 = 1.2.20 =
-Renamed to Cokama Security Headers. Improved file path handling and output escaping.
+Renamed to Cokama Security Headers. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =
 Version aligned with the rest of the Cokama suite. No functional changes.

@@ -26,7 +26,7 @@ final class Fetcher {
 				'timeout'     => 8,
 				'redirection' => max( 0, (int) $redirection ),
 				'sslverify'   => true,
-				'user-agent'  => 'Cokama Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
+				'user-agent'  => 'Cokama Security Headers (+https://cokama.com/tools/security-headers/)',
 			)
 		);
 		if ( is_wp_error( $response ) ) {
@@ -60,7 +60,7 @@ final class Fetcher {
 				'timeout'     => 8,
 				'redirection' => 0,
 				'sslverify'   => true,
-				'user-agent'  => 'Cokama Security Headers (+https://iworks.ie/wp-tools/security-headers/)',
+				'user-agent'  => 'Cokama Security Headers (+https://cokama.com/tools/security-headers/)',
 			)
 		);
 		if ( is_wp_error( $response ) ) {

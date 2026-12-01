@@ -79,7 +79,7 @@ final class Plugin {
 				'description'   => __( 'Checks your site\'s HTTP security headers and HTTPS setup, and can set the missing ones from WordPress.', 'cokama-security-headers' ),
 				'icon'          => 'dashicons-lock',
 				'tagline'       => __( 'Installing this plugin changes nothing. Each header is switched on by you.', 'cokama-security-headers' ),
-				'site_page_url' => 'https://iworks.ie/wp-tools/security-headers/',
+				'site_page_url' => 'https://cokama.com/tools/security-headers/',
 				'service_line'  => __( 'Want your headers and SSL set up properly and kept that way? iWorks Ireland can do it on a yearly plan →', 'cokama-security-headers' ),
 			)
 		);
