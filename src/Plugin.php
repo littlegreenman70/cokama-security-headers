@@ -111,7 +111,7 @@ final class Plugin {
 		wp_enqueue_script(
 			'cokama-sh-admin',
 			COKAMA_SH_URL . 'assets/js/admin.js',
-			array( 'jquery', 'cokama-sh-iwt-core' ),
+			array( 'jquery', 'cokama_sh-iwt-core' ),
 			COKAMA_SH_VERSION,
 			true
 		);
@@ -160,7 +160,7 @@ final class Plugin {
 		wp_enqueue_style(
 			'cokama-sh-admin',
 			COKAMA_SH_URL . 'assets/css/admin.css',
-			array( 'cokama-sh-iwt-core' ),
+			array( 'cokama_sh-iwt-core' ),
 			COKAMA_SH_VERSION
 		);
 	}
