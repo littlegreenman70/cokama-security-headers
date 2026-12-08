@@ -4,7 +4,7 @@ Tags: security, headers, hsts, csp, ssl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,7 +66,8 @@ Yes. There is no paid upgrade inside this plugin.
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Security Headers. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 
@@ -85,7 +86,7 @@ Yes. There is no paid upgrade inside this plugin.
 
 == Upgrade Notice ==
 
-= 1.2.20 =
+= 1.2.21 =
 Renamed to Cokama Security Headers. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =

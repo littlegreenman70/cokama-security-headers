@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama Security Headers
  * Plugin URI:        https://cokama.com/tools/security-headers/
  * Description:       Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress.
- * Version:           1.2.20
+ * Version:           1.2.21
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_SH_VERSION', '1.2.20' );
+define( 'COKAMA_SH_VERSION', '1.2.21' );
 define( 'COKAMA_SH_FILE', __FILE__ );
 define( 'COKAMA_SH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_SH_URL', plugin_dir_url( __FILE__ ) );

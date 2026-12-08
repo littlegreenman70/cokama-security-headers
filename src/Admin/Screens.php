@@ -158,7 +158,7 @@ final class Screens {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'cokama-security-headers' ) );
 		}
 		check_admin_referer( 'cokama_sh_save' );
-		$headers = isset( $_POST['headers'] ) ? wp_unslash( $_POST['headers'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$headers = isset( $_POST['headers'] ) ? map_deep( wp_unslash( $_POST['headers'] ), 'sanitize_text_field' ) : array();
 		Settings::save(
 			array(
 				'headers'          => is_array( $headers ) ? $headers : array(),
@@ -168,11 +168,12 @@ final class Screens {
 		);
 		self::store_flash(
 			array(
+				'saved'    => true,
 				'errors'   => Settings::last_errors(),
 				'warnings' => Settings::last_warnings(),
 			)
 		);
-		wp_safe_redirect( admin_url( 'admin.php?page=cokama-security-headers&tab=set&saved=1' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=cokama-security-headers&tab=set' ) );
 		exit;
 	}
 
@@ -187,7 +188,8 @@ final class Screens {
 		}
 		check_admin_referer( 'cokama_sh_turn_off' );
 		Settings::turn_all_off( ! empty( $_POST['hsts_forget'] ) );
-		wp_safe_redirect( admin_url( 'admin.php?page=cokama-security-headers&tab=set&off=1' ) );
+		self::store_flash( array( 'off' => true ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=cokama-security-headers&tab=set' ) );
 		exit;
 	}
 
@@ -197,17 +199,13 @@ final class Screens {
 	 * @return void
 	 */
 	private function render_notices() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- query flag after a redirect we issued.
-		$saved = isset( $_GET['saved'] ) ? sanitize_text_field( wp_unslash( $_GET['saved'] ) ) : '';
-		if ( '1' === $saved ) {
+		$flash = self::take_flash();
+		if ( ! empty( $flash['saved'] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'cokama-security-headers' ) . '</p></div>';
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- query flag after a redirect we issued.
-		$off = isset( $_GET['off'] ) ? sanitize_text_field( wp_unslash( $_GET['off'] ) ) : '';
-		if ( '1' === $off ) {
+		if ( ! empty( $flash['off'] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'All headers turned off.', 'cokama-security-headers' ) . '</p></div>';
 		}
-		$flash = self::take_flash();
 		if ( isset( $flash['errors'] ) && is_array( $flash['errors'] ) ) {
 			foreach ( $flash['errors'] as $error ) {
 				echo '<div class="notice notice-error"><p>' . esc_html( (string) $error ) . '</p></div>';

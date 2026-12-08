@@ -12,7 +12,7 @@ if ( ! defined( 'WPINC' ) ) {
 	define( 'WPINC', 'wp-includes' );
 }
 if ( ! defined( 'COKAMA_SH_VERSION' ) ) {
-	define( 'COKAMA_SH_VERSION', '1.2.20' );
+	define( 'COKAMA_SH_VERSION', '1.2.21' );
 }
 if ( ! defined( 'COKAMA_SH_FILE' ) ) {
 	define( 'COKAMA_SH_FILE', '/tmp/cokama-security-headers/cokama-security-headers.php' );
