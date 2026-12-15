@@ -56,6 +56,10 @@ Browsers keep forcing HTTPS until the max-age they already stored expires. Deact
 
 Yes. There is no paid upgrade inside this plugin.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Header check results with grades for the home, login and admin responses.
@@ -67,6 +71,7 @@ Yes. There is no paid upgrade inside this plugin.
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Security Headers. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

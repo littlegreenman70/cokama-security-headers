@@ -1,0 +1,1058 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Security Headers 1.2.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-security-headers\n"
+"POT-Creation-Date: 2026-12-15T18:05:58+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-security-headers\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-security-headers.php
+msgid "Cokama Security Headers"
+msgstr "Cokama Security Headers"
+
+#. Plugin URI of the plugin
+#: cokama-security-headers.php
+msgid "https://cokama.com/tools/security-headers/"
+msgstr "https://cokama.com/tools/security-headers/"
+
+#. Description of the plugin
+#: cokama-security-headers.php src/Plugin.php:79
+msgid ""
+"Checks your site's HTTP security headers and HTTPS setup, and can set the "
+"missing ones from WordPress."
+msgstr ""
+"Prüft die HTTP-Sicherheits-Header und die HTTPS-Einrichtung Ihrer Website "
+"und kann die fehlenden aus WordPress einstellen."
+
+#. Author of the plugin
+#: cokama-security-headers.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-security-headers.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-security-headers.php:47
+#, php-format
+msgid ""
+"Cokama Security Headers & SSL requires PHP %1$s or higher. This site is "
+"running PHP %2$s."
+msgstr ""
+"Cokama Security Headers & SSL erfordert PHP %1$s oder höher. Auf dieser "
+"Website läuft PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-security-headers.php:60
+#, php-format
+msgid ""
+"Cokama Security Headers & SSL requires WordPress %1$s or higher. This site "
+"is running WordPress %2$s."
+msgstr ""
+"Cokama Security Headers & SSL erfordert WordPress %1$s oder höher. Auf "
+"dieser Website läuft WordPress %2$s."
+
+#: cokama-security-headers.php:71
+msgid ""
+"Cokama Security Headers & SSL is missing its vendor-prefixed library. Run "
+"composer install, or install the release zip from cokama.com."
+msgstr ""
+"Cokama Security Headers & SSL fehlt seine Vendor-präfixierte Bibliothek. "
+"Führen Sie Composer Install oder installieren Sie die Release-Zip von "
+"cokama.com."
+
+#: cokama-security-headers.php:101
+msgid "Cokama Security Headers & SSL could not load its shared tools library."
+msgstr ""
+"Cokama Security Headers & SSL konnte seine Shared Tools Library nicht laden."
+
+#. translators: %s: raw HTTP error
+#: src/Admin/Ajax.php:78
+#, php-format
+msgid "Couldn't fetch the home page to suggest a policy (%s)."
+msgstr ""
+"Konnte die Startseite nicht abrufen, um eine Richtlinie vorzuschlagen (%s)."
+
+#: src/Admin/Ajax.php:98
+msgid "You cannot run this tool."
+msgstr "Sie können dieses Tool nicht ausführen."
+
+#: src/Admin/Screens.php:52 src/Admin/Screens.php:158
+#: src/Admin/Screens.php:187
+msgid "Sorry, you are not allowed to do that."
+msgstr "Tut mir leid, das ist Ihnen nicht erlaubt."
+
+#: src/Admin/Screens.php:60
+msgid "Check"
+msgstr "Prüfen"
+
+#: src/Admin/Screens.php:61
+msgid "Set headers"
+msgstr "Header festlegen"
+
+#: src/Admin/Screens.php:81
+msgid ""
+"This fetches your home page, login page and admin headers. If the request to"
+" this site fails, every row from that URL is Couldn't test, with the reason."
+" That is never a pass."
+msgstr ""
+"Dies holt Ihre Startseite, Login-Seite und Admin-Header. Wenn die anfrage an"
+" diese website fehlschlägt, ist jede zeile von dieser url nicht testen "
+"konnte, mit dem grund. Das ist nie ein Pass."
+
+#: src/Admin/Screens.php:82
+msgid "Run check"
+msgstr "Laufende Kontrolle"
+
+#: src/Admin/Screens.php:84
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+#: src/Admin/Screens.php:98
+msgid ""
+"Nothing is on until you tick a header and save. This plugin does not write "
+".htaccess or server config, so deactivating it stops every header it sends. "
+"Preload is never added. HSTS already stored in a browser stays until it "
+"expires; turning the plugin off cannot undo that."
+msgstr ""
+"Nichts läuft, bis Sie einen Header ankreuzen und sparen. Dieses Plugin "
+"schreibt keine .htaccess- oder Server-Konfiguration, so dass die "
+"Deaktivierung jeden Header, den es sendet, stoppt. Preload wird nie "
+"hinzugefügt. HSTS, das bereits in einem Browser gespeichert ist, bleibt, bis"
+" es abläuft; das Ausschalten des Plugins kann das nicht rückgängig machen."
+
+#: src/Admin/Screens.php:102
+msgid "On"
+msgstr "am"
+
+#: src/Admin/Screens.php:102 src/Plugin.php:135
+msgid "Header"
+msgstr "Kopfzeile"
+
+#: src/Admin/Screens.php:102
+msgid "Value"
+msgstr "Wert"
+
+#: src/Admin/Screens.php:102
+msgid "Override server"
+msgstr "Override-Server"
+
+#: src/Admin/Screens.php:117
+msgid "HSTS can only be sent over HTTPS. Change Home URL to https:// first."
+msgstr ""
+"HSTS kann nur über HTTPS gesendet werden. Ändern Sie zuerst die Home-URL in "
+"https://."
+
+#: src/Admin/Screens.php:125
+msgid "Suggest a policy"
+msgstr "Schlagen Sie eine Politik"
+
+#: src/Admin/Screens.php:128
+msgid "Override"
+msgstr "Übersteuern"
+
+#: src/Admin/Screens.php:132
+msgid "Remove X-Powered-By where PHP allows (off by default)."
+msgstr ""
+"Entfernen Sie X-Powered-By, wo PHP es erlaubt (standardmäßig ausgeschaltet)."
+
+#: src/Admin/Screens.php:134 src/Admin/Screens.php:146
+msgid "Send max-age=0 for 30 days to tell browsers to forget it"
+msgstr ""
+"Senden Sie max-age=0 für 30 Tage, um Browsern zu sagen, dass sie es "
+"vergessen sollen"
+
+#: src/Admin/Screens.php:136
+msgid "Preview of lines that will be sent"
+msgstr "Vorschau der Zeilen, die gesendet werden"
+
+#: src/Admin/Screens.php:139 src/Plugin.php:154
+msgid "(none. Nothing is switched on.)"
+msgstr "(keine). Nichts ist eingeschaltet."
+
+#: src/Admin/Screens.php:141
+msgid "Save headers"
+msgstr "Save Header"
+
+#: src/Admin/Screens.php:143
+msgid "Turn every header this plugin sends back off?"
+msgstr "Drehen Sie jeden Header, den dieses Plugin zurückschickt?"
+
+#: src/Admin/Screens.php:147
+msgid "Turn all off"
+msgstr "Schalten Sie alle aus"
+
+#: src/Admin/Screens.php:204
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: src/Admin/Screens.php:207
+msgid "All headers turned off."
+msgstr "Alle Header sind ausgeschaltet."
+
+#: src/Plugin.php:74
+msgid "Security Headers & SSL"
+msgstr "Sicherheits-Header & SSL"
+
+#: src/Plugin.php:81
+msgid ""
+"Installing this plugin changes nothing. Each header is switched on by you."
+msgstr ""
+"Die Installation dieses Plugins ändert nichts. Jeder Header wird von Ihnen "
+"eingeschaltet."
+
+#: src/Plugin.php:83
+msgid ""
+"Want your headers and SSL set up properly and kept that way? iWorks Ireland "
+"can do it on a yearly plan →"
+msgstr ""
+"Möchten Sie, dass Ihre Header und SSL richtig eingerichtet und so gehalten "
+"werden? iWorks Ireland kann es auf einem Jahresplan tun"
+
+#: src/Plugin.php:90 src/Plugin.php:91
+msgid "Security Headers"
+msgstr "Sicherheits-Header"
+
+#: src/Plugin.php:126
+msgid ""
+"The check could not run. Refresh this page and try again. If you are no "
+"longer logged in, sign in first."
+msgstr ""
+"Der Check konnte nicht laufen. Aktualisieren Sie diese Seite und versuchen "
+"Sie es erneut. Wenn Sie nicht mehr angemeldet sind, melden Sie sich zuerst "
+"an."
+
+#: src/Plugin.php:127
+msgid ""
+"Your login session expired. Refresh this page, then run the check again."
+msgstr ""
+"Ihre Login-Sitzung ist abgelaufen. Aktualisieren Sie diese Seite und führen "
+"Sie den Check erneut aus."
+
+#: src/Plugin.php:128
+msgid ""
+"The server took too long to answer. Try again. If it keeps happening, the "
+"loopback request to this site may be blocked."
+msgstr ""
+"Der Server brauchte zu lange, um zu antworten. Versuchen Sie es noch einmal."
+" Wenn dies weiterhin geschieht, kann die Loopback-Anfrage an diese Website "
+"blockiert werden."
+
+#: src/Plugin.php:129
+msgid ""
+"The server returned an error (HTTP 500). Look in wp-content/debug.log, then "
+"try again."
+msgstr ""
+"Der Server hat einen Fehler zurückgegeben (HTTP 500). Schauen Sie in wp-"
+"content/debug.log, dann versuchen Sie es erneut."
+
+#: src/Plugin.php:130
+msgid "Report copied."
+msgstr "Bericht kopiert."
+
+#: src/Plugin.php:131 vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Gut"
+
+#: src/Plugin.php:132
+msgid "Needs attention"
+msgstr "braucht Aufmerksamkeit"
+
+#: src/Plugin.php:133
+msgid "Missing"
+msgstr "Fehlend"
+
+#: src/Plugin.php:134
+msgid "Couldn't test"
+msgstr "Konnte nicht testen"
+
+#: src/Plugin.php:136
+msgid "Grade"
+msgstr "Grad"
+
+#: src/Plugin.php:137 src/Support/Report.php:24
+msgid "Home"
+msgstr "Zuhause"
+
+#: src/Plugin.php:138
+msgid "Login"
+msgstr "Login"
+
+#: src/Plugin.php:139
+msgid "Admin"
+msgstr "Admin"
+
+#: src/Plugin.php:140
+msgid "Value seen"
+msgstr "Geschätzter Wert"
+
+#: src/Plugin.php:141
+msgid "Why"
+msgstr "Warum"
+
+#: src/Plugin.php:142
+msgid "Information leaks"
+msgstr "Informationslecks"
+
+#: src/Plugin.php:143
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#. translators: %s: yes or no
+#: src/Plugin.php:145
+#, php-format
+msgid "Home and Site URL use HTTPS: %s"
+msgstr "Home und Site URL verwenden HTTPS: %s"
+
+#: src/Plugin.php:146 src/Support/Report.php:47
+msgid "yes"
+msgstr "Ja"
+
+#: src/Plugin.php:147 src/Support/Report.php:47
+msgid "no"
+msgstr "Nein"
+
+#: src/Plugin.php:148 src/Support/Report.php:50
+msgid "Certificate"
+msgstr "Bescheinigung"
+
+#. translators: 1: issuer name, 2: days remaining, 3: extra note
+#: src/Plugin.php:150
+#, php-format
+msgid "Issuer: %1$s. Days left: %2$s. %3$s"
+msgstr "Aussteller: %1$s. Tage übrig: %2$s. %3$s"
+
+#. translators: %s: mixed-content count or Couldn't test
+#: src/Plugin.php:152
+#, php-format
+msgid "Mixed content on the home page: %s"
+msgstr "Mixed Content auf der Homepage: %s"
+
+#: src/Plugin.php:153
+msgid "What this plugin would send"
+msgstr "Was dieses Plugin senden würde"
+
+#: src/Plugin.php:155
+msgid "Couldn't test the live response."
+msgstr "Ich konnte die Live-Response nicht testen."
+
+#: src/Plugin.php:156
+msgid ""
+"Check that WordPress can request its own URL (loopback). Rows below from a "
+"failed URL are Couldn't test, not a pass."
+msgstr ""
+"Prüfen Sie, ob WordPress eine eigene URL (Loopback) anfordern kann. Zeilen "
+"unten von einer fehlgeschlagenen url sind konnte nicht testen, kein pass."
+
+#: src/Plugin.php:157
+msgid "Could not suggest a policy."
+msgstr "Konnte keine Politik vorschlagen."
+
+#: src/Support/Catalog.php:113
+msgid "HTTP Strict Transport Security (HSTS)"
+msgstr "HTTP Strenge Transportsicherheit (HSTS)"
+
+#: src/Support/Catalog.php:114
+msgid "Content-Security-Policy"
+msgstr "Content-Security-Policy"
+
+#: src/Support/Catalog.php:115
+msgid "Content-Security-Policy-Report-Only"
+msgstr "Content-Security-Policy-Report-Only"
+
+#: src/Support/Catalog.php:116
+msgid "X-Content-Type-Options"
+msgstr "X-Content-Type-Optionen"
+
+#: src/Support/Catalog.php:117
+msgid "X-Frame-Options"
+msgstr "X-Frame-Optionen"
+
+#: src/Support/Catalog.php:118
+msgid "Referrer-Policy"
+msgstr "Referrer-Policy"
+
+#: src/Support/Catalog.php:119
+msgid "Permissions-Policy"
+msgstr "Genehmigungsrichtlinie"
+
+#: src/Support/Catalog.php:120
+msgid "Cross-Origin-Opener-Policy"
+msgstr "Herkunfts- und Öffnungsrichtlinie"
+
+#: src/Support/Catalog.php:121
+msgid "Remove X-Powered-By"
+msgstr "X-Powered-By entfernen"
+
+#: src/Support/Catalog.php:134
+msgid ""
+"What this does: tells browsers to use HTTPS for a short time. What could "
+"break: visitors on HTTP bookmarks wait for the max-age to expire if you turn"
+" HTTPS off. Preload is never sent. max-age is capped at one year. Turning "
+"the header off cannot undo a value already stored in browsers."
+msgstr ""
+"Was dies tut: sagt Browsern, HTTPS für eine kurze Zeit zu verwenden. Was "
+"könnte kaputt gehen: Besucher auf HTTP-Lesezeichen warten darauf, dass das "
+"maximale Alter abläuft, wenn Sie HTTPS ausschalten. Preload wird nie "
+"gesendet. max-age ist auf ein Jahr begrenzt. Das Ausschalten des Headers "
+"kann einen bereits in Browsern gespeicherten Wert nicht rückgängig machen."
+
+#: src/Support/Catalog.php:135
+msgid ""
+"Checked only. This plugin does not send an enforcing Content-Security-"
+"Policy, because a first guess can blank the front end. Use Report-Only "
+"first."
+msgstr ""
+"Nur geprüft. Dieses Plugin sendet keine erzwingende Content-Security-Policy,"
+" da eine erste Vermutung das Frontend ausblenden kann. Verwenden Sie zuerst "
+"Report-Only."
+
+#: src/Support/Catalog.php:136
+msgid ""
+"What this does: reports CSP problems without blocking anything. What could "
+"break: nothing on the page; only extra reports in the browser console."
+msgstr ""
+"Was dies tut: meldet CSP-Probleme, ohne etwas zu blockieren. Was könnte "
+"kaputt gehen: nichts auf der Seite; nur zusätzliche Berichte in der "
+"Browserkonsole."
+
+#: src/Support/Catalog.php:137
+msgid ""
+"What this does: stops the browser guessing file types. What could break: a "
+"rare old script that relied on MIME sniffing."
+msgstr ""
+"Was dies tut: Stoppt den Browser, Dateitypen zu erraten. Was könnte brechen:"
+" ein seltenes altes Skript, das sich auf MIME-Sniffing stützte."
+
+#: src/Support/Catalog.php:138
+msgid ""
+"What this does: stops other sites putting yours in an iframe. What could "
+"break: a page you intend to embed on another domain."
+msgstr ""
+"Was dies tut: Stoppt andere Websites, die Ihre in einen iframe einfügen. Was"
+" könnte kaputt gehen: eine Seite, die Sie in eine andere Domain einbetten "
+"möchten."
+
+#: src/Support/Catalog.php:139
+msgid ""
+"What this does: limits the URL sent as Referer. What could break: analytics "
+"that need the full referring path."
+msgstr ""
+"Was dies tut: Beschränkt die URL, die als Referer gesendet wird. Was könnte "
+"kaputt gehen: Analysen, die den vollständigen Verweispfad benötigen."
+
+#: src/Support/Catalog.php:140
+msgid ""
+"What this does: turns camera, microphone and geolocation off unless a page "
+"asks. What could break: a feature that needs those APIs."
+msgstr ""
+"Was dies tut: schaltet Kamera, Mikrofon und Geolokalisierung aus, es sei "
+"denn, eine Seite fragt nach. Was könnte kaputt gehen: ein Feature, das diese"
+" APIs benötigt."
+
+#: src/Support/Catalog.php:141
+msgid ""
+"What this does: isolates the browsing context. What could break: pop-ups "
+"that talk to the opener window."
+msgstr ""
+"Was dies tut: isoliert den Browserkontext. Was könnte brechen: Pop-ups, die "
+"mit dem Fenster zum Öffnen sprechen."
+
+#: src/Support/Catalog.php:142
+msgid ""
+"What this does: hides the PHP version from X-Powered-By where PHP allows it."
+" Off by default."
+msgstr ""
+"Was dies tut: verbirgt die PHP-Version vor X-Powered-By, wo PHP es erlaubt. "
+"Standardmäßig ausgeschaltet."
+
+#: src/Support/Catalog.php:198
+msgid ""
+"items of the form feature=(...) separated by commas, for example camera=(), "
+"microphone=()"
+msgstr ""
+"Items des Formulars feature=(...) durch Kommas getrennt, z.B. camera=(), "
+"microfon=()"
+
+#: src/Support/Checker.php:101 src/Support/Checker.php:233
+msgid "Redirects to login (not tested)"
+msgstr "Weiterleitung zum Login (nicht getestet)"
+
+#: src/Support/Checker.php:141
+msgid ""
+"X-Frame-Options is missing, but CSP frame-ancestors covers clickjacking."
+msgstr ""
+"X-Frame-Options fehlt, aber CSP Frame-Vorgänger deckt Clickjacking ab."
+
+#: src/Support/Checker.php:187
+msgid "The site host could not be read."
+msgstr "Der Site-Host konnte nicht gelesen werden."
+
+#: src/Support/Checker.php:237
+msgid "Couldn't test this URL. WordPress could not fetch it."
+msgstr "Ich konnte diese URL nicht testen. WordPress konnte es nicht holen."
+
+#. translators: %s: raw HTTP error
+#: src/Support/Checker.php:241
+#, php-format
+msgid "Couldn't test this URL. WordPress could not fetch it (%s)."
+msgstr ""
+"Ich konnte diese URL nicht testen. WordPress konnte es nicht abrufen (%s)."
+
+#: src/Support/Grader.php:41
+msgid "The browser can still guess file types."
+msgstr "Der Browser kann immer noch Dateitypen erraten."
+
+#: src/Support/Grader.php:44
+msgid "nosniff stops MIME sniffing."
+msgstr "Nosniff stoppt MIME Sniffing."
+
+#: src/Support/Grader.php:46
+msgid "This is not nosniff."
+msgstr "Das ist kein Nosniff."
+
+#: src/Support/Grader.php:56
+msgid ""
+"The browser can still use camera, microphone and location unless you say "
+"otherwise."
+msgstr ""
+"Der Browser kann weiterhin Kamera, Mikrofon und Standort verwenden, es sei "
+"denn, Sie sagen etwas anderes."
+
+#: src/Support/Grader.php:58
+msgid "A Permissions-Policy is present."
+msgstr "Eine Permissions-Policy ist vorhanden."
+
+#: src/Support/Grader.php:62
+msgid "The page is not isolated from other windows."
+msgstr "Die Seite ist nicht von anderen Fenstern isoliert."
+
+#: src/Support/Grader.php:66
+msgid "Cross-Origin-Opener-Policy isolates the window."
+msgstr "Cross-Origin-Opener-Policy isoliert das Fenster."
+
+#: src/Support/Grader.php:68
+msgid "This COOP value is unusual. Check it."
+msgstr "Dieser COOP-Wert ist ungewöhnlich. Prüfen Sie es."
+
+#: src/Support/Grader.php:70
+msgid "This header is not graded."
+msgstr "Dieser Header ist nicht bewertet."
+
+#: src/Support/Grader.php:83
+msgid "The header is not sent."
+msgstr "Der Header wird nicht gesendet."
+
+#: src/Support/Grader.php:86
+msgid "A version string is visible. That helps attackers pick an exploit."
+msgstr ""
+"Eine Versionszeichenfolge ist sichtbar. Das hilft Angreifern, einen Exploit "
+"auszuwählen."
+
+#: src/Support/Grader.php:88
+msgid "The header is present. Hiding it is safer."
+msgstr "Der Header ist vorhanden. Es zu verstecken ist sicherer."
+
+#: src/Support/Grader.php:110
+msgid "HSTS only applies on HTTPS. Serve the site over HTTPS first."
+msgstr "HSTS gilt nur für HTTPS. Servieren Sie die Website über HTTPS zuerst."
+
+#: src/Support/Grader.php:113
+msgid "Browsers are not told to stick to HTTPS."
+msgstr "Browser werden nicht aufgefordert, sich an HTTPS zu halten."
+
+#: src/Support/Grader.php:116
+msgid ""
+"preload is set. Removing it from the HSTS preload list is slow and "
+"difficult. This plugin will not add preload."
+msgstr ""
+"Preload eingestellt ist. Das Entfernen aus der HSTS-Vorladeliste ist langsam"
+" und schwierig. Dieses Plugin fügt kein Preload hinzu."
+
+#: src/Support/Grader.php:123
+msgid "max-age is under 300 seconds, so HSTS barely lasts."
+msgstr "Das maximale Alter liegt unter 300 Sekunden, so dass HSTS kaum hält."
+
+#: src/Support/Grader.php:125
+msgid "HSTS is on with a max-age of at least 5 minutes."
+msgstr ""
+"HSTS ist mit einem maximalen Alter von mindestens 5 Minuten eingeschaltet."
+
+#: src/Support/Grader.php:136
+msgid "No Content-Security-Policy is set."
+msgstr "Es wird keine Content-Security-Policy festgelegt."
+
+#: src/Support/Grader.php:139
+msgid "The policy is present but very loose."
+msgstr "Die Politik ist präsent, aber sehr locker."
+
+#: src/Support/Grader.php:141
+msgid "A Content-Security-Policy is present."
+msgstr "Eine Content-Security-Policy ist vorhanden."
+
+#: src/Support/Grader.php:152
+msgid ""
+"Other sites can put this page in an iframe unless CSP frame-ancestors is "
+"set."
+msgstr ""
+"Andere Websites können diese Seite in ein iframe einfügen, es sei denn, CSP "
+"Frame-Vorgänger ist festgelegt."
+
+#: src/Support/Grader.php:156
+msgid "Clickjacking is restricted."
+msgstr "Clickjacking ist eingeschränkt."
+
+#: src/Support/Grader.php:158
+msgid "ALLOW-FROM is obsolete in modern browsers."
+msgstr "ALLOW-FROM ist in modernen Browsern veraltet."
+
+#: src/Support/Grader.php:169
+msgid "The full URL may be sent as Referer."
+msgstr "Die vollständige URL kann als Referer gesendet werden."
+
+#: src/Support/Grader.php:180
+msgid "A sensible Referrer-Policy is set."
+msgstr "Es wird eine vernünftige Referrer-Policy festgelegt."
+
+#: src/Support/Grader.php:183
+msgid "unsafe-url sends the full URL everywhere."
+msgstr "Unsafe-URL sendet die vollständige URL überall hin."
+
+#: src/Support/Grader.php:185
+msgid "Check this Referrer-Policy value."
+msgstr "Überprüfen Sie diesen Referrer-Policy-Wert."
+
+#: src/Support/Report.php:23
+msgid "Cokama Security Headers & SSL report"
+msgstr "Bericht Cokama Security Headers & SSL"
+
+#: src/Support/Report.php:25
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Standort"
+
+#: src/Support/Report.php:28
+msgid "Loopback: Couldn't test."
+msgstr "Loopback: Konnte nicht testen."
+
+#: src/Support/Report.php:31
+msgid "Headers"
+msgstr "Kopfzeilen"
+
+#: src/Support/Report.php:41
+msgid "Leaks"
+msgstr "Leckagen"
+
+#: src/Support/Report.php:47
+msgid "HTTPS home/site"
+msgstr "HTTPS zu Hause/Standort"
+
+#: src/Support/Report.php:50
+msgid "issuer"
+msgstr "Emittent"
+
+#: src/Support/Report.php:52
+msgid "Certificate error"
+msgstr "Bescheinigungsfehler"
+
+#: src/Support/Report.php:58
+msgid "Mixed content"
+msgstr "Gemischte Anteile"
+
+#: src/Support/Report.php:60
+msgid "Mixed content count"
+msgstr "Anzahl der gemischten Anteile"
+
+#: src/Support/Report.php:64
+msgid "Would send"
+msgstr "würde senden"
+
+#: src/Support/Report.php:69
+msgid ""
+"(none. Installing this plugin changes nothing until you switch a header on.)"
+msgstr ""
+"(keine). Die Installation dieses Plugins ändert nichts, bis Sie einen Header"
+" einschalten."
+
+#: src/Support/Settings.php:302
+msgid ""
+"Browsers will keep forcing HTTPS for this max-age even after the plugin is "
+"turned off. includeSubDomains applies that to every subdomain. Deactivating "
+"this plugin cannot undo a value already stored in a browser."
+msgstr ""
+"Browser werden HTTPS auch nach dem Ausschalten des Plugins weiterhin für "
+"dieses maximale Alter erzwingen. includeSubDomains gilt für jede Subdomain. "
+"Die Deaktivierung dieses Plugins kann einen bereits in einem Browser "
+"gespeicherten Wert nicht rückgängig machen."
+
+#. translators: 1: header name, 2: allowed values
+#: src/Support/Settings.php:452
+#, php-format
+msgid "%1$s was not saved. Allowed values: %2$s. The previous value was kept."
+msgstr ""
+"%1$s wurde nicht gerettet. Zulässige Werte: %2$s. Der vorhergehende Wert "
+"wurde beibehalten."
+
+#: src/Support/Ssl.php:29
+msgid "OpenSSL is not available, so the certificate could not be tested."
+msgstr ""
+"OpenSSL ist nicht verfügbar, daher konnte das Zertifikat nicht getestet "
+"werden."
+
+#: src/Support/Ssl.php:45
+msgid "Could not open a TLS connection."
+msgstr "Eine TLS-Verbindung konnte nicht geöffnet werden."
+
+#. translators: 1: host, 2: error
+#: src/Support/Ssl.php:101
+#, php-format
+msgid "Could not open a TLS connection to %1$s: %2$s"
+msgstr "Konnte keine TLS-Verbindung zu %1$s öffnen: %2$s"
+
+#: src/Support/Ssl.php:114
+msgid "The TLS handshake did not return a certificate."
+msgstr "Der TLS Handshake hat kein Zertifikat zurückgegeben."
+
+#: src/Support/Ssl.php:138
+msgid "Site isn't on HTTPS"
+msgstr "Website ist nicht auf HTTPS"
+
+#: src/Support/Ssl.php:178
+msgid "The home page loads resources over HTTP."
+msgstr "Die Homepage lädt Ressourcen über HTTP."
+
+#: src/Support/Ssl.php:179
+msgid "No mixed content found on the home page."
+msgstr "Keine gemischten Inhalte auf der Homepage gefunden."
+
+#: src/Support/Ssl.php:230
+msgid "The certificate could not be parsed."
+msgstr "Das Zertifikat konnte nicht analysiert werden."
+
+#: src/Support/Ssl.php:254
+msgid "The certificate is valid for this host and its www twin."
+msgstr "Das Zertifikat ist für diesen Host und seinen www Twin gültig."
+
+#: src/Support/Ssl.php:257
+msgid "Not trusted by browsers (self-signed or unknown issuer)"
+msgstr ""
+"Nicht vertrauenswürdig von Browsern (selbstsignierter oder unbekannter "
+"Emittent)"
+
+#: src/Support/Ssl.php:260
+msgid "The certificate has expired."
+msgstr "Die Bescheinigung ist abgelaufen."
+
+#: src/Support/Ssl.php:263
+msgid "The certificate expires in under three weeks."
+msgstr "Das Zertifikat läuft in weniger als drei Wochen ab."
+
+#: src/Support/Ssl.php:266
+msgid "The certificate does not list this host and its www twin."
+msgstr "Das Zertifikat listet diesen Host und seinen www Twin nicht auf."
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Datum"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Übersicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Öffnen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Dieses Plugin bewerten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Kritisch"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Warum es wichtig ist"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "So beheben Sie es"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Kopieren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Kopiert"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Bericht herunterladen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Prüfungen ausführen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "Läuft…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Überprüfung von {current} von {total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Starten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Fertig"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "Check fehlgeschlagen: {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Es sind noch keine Cokama Tools Plugins aktiv."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Verzeichnis konnte nicht gelesen werden"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"Sieht aus wie ein Backup-Ordner, der möglicherweise nicht in die Produktion "
+"gehört."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache-Verzeichnis, das normalerweise neu aufgebaut werden kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Versionskontrollmetadaten, die nicht in die Produktion geliefert werden "
+"sollten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"Node.js Abhängigkeiten Ordner, in der Regel nicht in der Produktion "
+"benötigt."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"Protokolldatei, die groß werden kann und sensible Daten enthalten kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr ""
+"Archivierungsdatei, die von einer Migration oder einem Backup übrig bleiben "
+"kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Ein großer SQL-Dump, der nicht im Web-Root leben sollte."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Prüfungsergebnisse"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Gesundheitsübersicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Installierte Cokama Tools Plugins"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Scan wird gestartet…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Wird gescannt…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Scan abgeschlossen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Erneut scannen"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scan komplett, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "und {count} mehr"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Ungültige Nonce."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Sie haben keine Berechtigung, auf diese Seite zuzugreifen."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Keine Berichtsdaten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Cokama Tools-Stile konnten nicht geladen werden; bitte installieren Sie das "
+"Plugin neu"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Starten Sie Ihre erste Gesundheitsprüfung"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Dauert etwa 10 Sekunden und ändert nichts auf Ihrer Website."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Beendete Schecks ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Kritisch ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Empfohlen ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Info ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Alle"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr ""
+"Ein früherer Scan wurde unterbrochen. Gehen Sie dort weiter, wo es aufgehört"
+" hat?"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "Anfrage fehlgeschlagen"

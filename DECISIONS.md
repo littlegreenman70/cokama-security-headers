@@ -23,3 +23,11 @@
 | 2026-11-30 | get_sites number 0 | WordPress treats 0 as no LIMIT, so every site is visited on network activate and uninstall. |
 | 2026-11-30 | Smoke AJAX nonce comes from `iwieshAdmin` on the admin page | Logged-in nonces include the cookie session token. A WP-CLI nonce is a different session. A greedy `"nonce"` grep can pick WordPress's REST nonce instead and return HTTP 403. |
 | 2026-11-30 | Bump plugin and `Installer::VERSION` to 1.2.19 | Align with the suite. No functional changes. |
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Shipped draft translations for de_DE, fr_FR, es_ES, it_IT and nl_NL; Irish (ga_IE) excluded for v1. Every .po header carries `X-Generator: Cokama draft` and a translator comment asking for a native speaker review.
+- Core text domain is the literal `cokama-tools-core` in `cokama-tools-core` source; the build/Strauss post-step rewrites it to the plugin slug in bundled `vendor-prefixed`, so the plugin POT includes core strings and core strings translate under the plugin domain.
+- Free wordpress.org plugins do not call `load_plugin_textdomain()`; `Domain Path: /languages` is kept. JavaScript uses `wp.i18n`, `wp_set_script_translations()` and `wp i18n make-json --no-purge`.
+- `bin/check-i18n.sh` skips `build/` artifacts so prebuilt bundles are not scanned as source.
+- Version stays 1.2.21, Stable tag unchanged. No zip built or replaced, no SVN commit and no wordpress.org submission in this prompt.

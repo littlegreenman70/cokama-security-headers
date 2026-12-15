@@ -111,10 +111,11 @@ final class Plugin {
 		wp_enqueue_script(
 			'cokama-sh-admin',
 			COKAMA_SH_URL . 'assets/js/admin.js',
-			array( 'jquery', 'cokama_sh-iwt-core' ),
+			array( 'jquery', 'cokama_sh-iwt-core', 'wp-i18n' ),
 			COKAMA_SH_VERSION,
 			true
 		);
+		wp_set_script_translations( 'cokama-sh-admin', 'cokama-security-headers', COKAMA_SH_PATH . 'languages' );
 		wp_localize_script(
 			'cokama-sh-admin',
 			'cokama_shAdmin',
