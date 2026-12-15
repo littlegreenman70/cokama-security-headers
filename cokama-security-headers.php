@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Security Headers
- * Plugin URI:        https://cokama.com/tools/security-headers/
+ * Plugin URI:        https://cokama.com/plugins/security-headers/
  * Description:       Checks your site's HTTP security headers and HTTPS setup, and can set the missing ones from WordPress.
  * Version:           1.2.22
  * Requires at least: 6.5

@@ -26,7 +26,7 @@ Installing it changes nothing. Each header is switched on by you. HSTS starts at
 
 If a check cannot run (loopback blocked, OpenSSL missing, timeout, or a certificate WordPress cannot verify), it shows Couldn't test with the reason. That is never shown as a pass. A failed fetch never grades as Good, Missing, or mixed-content 0.
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/
 
 == Installation ==
 
