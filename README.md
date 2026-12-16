@@ -1,4 +1,4 @@
-# iWorks.ie Security Headers & SSL
+# Cokama Security Headers & SSL
 
 Checks the site's HTTP security headers and HTTPS setup, and can set the missing headers from WordPress. Installing it changes nothing.
 
